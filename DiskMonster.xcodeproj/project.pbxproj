@@ -1,0 +1,539 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0AAF43DC5D671A3C6BC61927 /* Monitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B617CF61F55DDCA076EB741 /* Monitor.swift */; };
+		12A7D0C07CEF202AAFC911C0 /* Volumes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BFF3286338420AF7BD7CD52 /* Volumes.swift */; };
+		136E87CCA90C61B8A4A09A5B /* libsqlite3.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = BDCA3A655DF62F4699AA13BB /* libsqlite3.tbd */; };
+		23BB75327B506EC26183D8BC /* AdvancedMaintenance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F695DC17AF069E5E0692011 /* AdvancedMaintenance.swift */; };
+		2428481D88A11D45BF76393A /* Apps.swift in Sources */ = {isa = PBXBuildFile; fileRef = 876FED0444D024D7DB5C7F17 /* Apps.swift */; };
+		2FD882BEC05AF39022613FE0 /* Hardware.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9F72E392DF712117D6866BE /* Hardware.swift */; };
+		39878B330F60311479F7556A /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39494DBE7A529A7DC241C57A /* App.swift */; };
+		50989DCE5558FEA3B970CC74 /* Globe.metal in Sources */ = {isa = PBXBuildFile; fileRef = 8F190D90D19534C1CBE906EE /* Globe.metal */; };
+		544C31666C208F957919321E /* AppRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = A06CA80DFD09FAF6017E6570 /* AppRules.swift */; };
+		5C11D65666948D74513A00A8 /* FanControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBC9F73DBBF8505C02F2ACA3 /* FanControl.swift */; };
+		5CE1A7F27BA29738DAEA27EA /* Maintenance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EDFBB3F41FB3A1DCB6FFE27 /* Maintenance.swift */; };
+		679352E92A785D7DD44A9517 /* NetworkDetails.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13C751D917483F0B472B1502 /* NetworkDetails.swift */; };
+		6C28CC75076E6BCEF038A48D /* MiniStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF7DAAB15FCC64A808DDAE32 /* MiniStatus.swift */; };
+		6CA0491028342CC5A777C5B8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 57EF6B8C6D16235502DA8CB4 /* Assets.xcassets */; };
+		7BE3413E5844256AC32B1128 /* Native.c in Sources */ = {isa = PBXBuildFile; fileRef = EEDF2B179D275F16EBA1C8D7 /* Native.c */; };
+		7C653C5B41B55E2903241567 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38CA69D7A261F15986B10549 /* Components.swift */; };
+		82DC1D42F1D14EE30E26AA26 /* Analysis.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7190A2A40B05049407754CCD /* Analysis.swift */; };
+		8835C28C001ED790C43AC93E /* GuideLinks.json in Resources */ = {isa = PBXBuildFile; fileRef = 689184896702B47961102187 /* GuideLinks.json */; };
+		8CA6C9B73835DA7DDC73661B /* Disk.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA500994BE6860A5D05B2D68 /* Disk.swift */; };
+		940AF0DD6EB79B1AA4287C78 /* DiskMonsterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CBF09F11F7A9B954D657812 /* DiskMonsterTests.swift */; };
+		A4CD5B7B55CC575ACDFD7B32 /* Clean.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DBBEBF9CA97C13BF403EF9D /* Clean.swift */; };
+		B4648C8E842B541A23CCB53C /* StatusBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE8548DE95E3ACA864AB0A0B /* StatusBar.swift */; };
+		B944B144512F4DA2FC75E5EA /* Updates.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F5396C333D28FD53AC9F82F /* Updates.swift */; };
+		C2855FD95D6159130A380D59 /* TrafficStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C122ADEF36D32B47925BFD1 /* TrafficStore.swift */; };
+		D3A8049C6D67137C079E8F4A /* Utilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B3061BD82984A8CC7359D60 /* Utilities.swift */; };
+		D511BE3646BB51B26E4BEAE1 /* ReadingDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A07017EFBD889275D9873F5 /* ReadingDetail.swift */; };
+		E014087BC3992FFBC0CB957F /* Guides.swift in Sources */ = {isa = PBXBuildFile; fileRef = 226A9BB2F95CD2F5A4DD4CC7 /* Guides.swift */; };
+		F3CE6BC830EE46C6247A1C16 /* Status.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31FFA595EC5C302E4A532412 /* Status.swift */; };
+		F6921A3DFA752F23FA65557C /* Files.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BB65B8F3E07A787026D5997 /* Files.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		68FEC055BA27D21EC1B81F8B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 319319A84066726AE8463461 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D4C4B7FD99F8A9F6229D26ED;
+			remoteInfo = DiskMonster;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0EDFBB3F41FB3A1DCB6FFE27 /* Maintenance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Maintenance.swift; sourceTree = "<group>"; };
+		0F28543207170F5E7C680190 /* DiskMonsterTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DiskMonsterTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		13C751D917483F0B472B1502 /* NetworkDetails.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkDetails.swift; sourceTree = "<group>"; };
+		1F5396C333D28FD53AC9F82F /* Updates.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Updates.swift; sourceTree = "<group>"; };
+		226A9BB2F95CD2F5A4DD4CC7 /* Guides.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Guides.swift; sourceTree = "<group>"; };
+		2BB65B8F3E07A787026D5997 /* Files.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Files.swift; sourceTree = "<group>"; };
+		2CBF09F11F7A9B954D657812 /* DiskMonsterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiskMonsterTests.swift; sourceTree = "<group>"; };
+		31FFA595EC5C302E4A532412 /* Status.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Status.swift; sourceTree = "<group>"; };
+		38CA69D7A261F15986B10549 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		39494DBE7A529A7DC241C57A /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		3B617CF61F55DDCA076EB741 /* Monitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Monitor.swift; sourceTree = "<group>"; };
+		40B06ACD26ACC50DD33D228A /* DiskMonster.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DiskMonster.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4A07017EFBD889275D9873F5 /* ReadingDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingDetail.swift; sourceTree = "<group>"; };
+		4B3061BD82984A8CC7359D60 /* Utilities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Utilities.swift; sourceTree = "<group>"; };
+		57EF6B8C6D16235502DA8CB4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		5C122ADEF36D32B47925BFD1 /* TrafficStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrafficStore.swift; sourceTree = "<group>"; };
+		5F695DC17AF069E5E0692011 /* AdvancedMaintenance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdvancedMaintenance.swift; sourceTree = "<group>"; };
+		689184896702B47961102187 /* GuideLinks.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = GuideLinks.json; sourceTree = "<group>"; };
+		6BFF3286338420AF7BD7CD52 /* Volumes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Volumes.swift; sourceTree = "<group>"; };
+		7190A2A40B05049407754CCD /* Analysis.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Analysis.swift; sourceTree = "<group>"; };
+		876FED0444D024D7DB5C7F17 /* Apps.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Apps.swift; sourceTree = "<group>"; };
+		8DBBEBF9CA97C13BF403EF9D /* Clean.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Clean.swift; sourceTree = "<group>"; };
+		8F190D90D19534C1CBE906EE /* Globe.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Globe.metal; sourceTree = "<group>"; };
+		A06CA80DFD09FAF6017E6570 /* AppRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRules.swift; sourceTree = "<group>"; };
+		BDCA3A655DF62F4699AA13BB /* libsqlite3.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libsqlite3.tbd; path = usr/lib/libsqlite3.tbd; sourceTree = SDKROOT; };
+		CA500994BE6860A5D05B2D68 /* Disk.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Disk.swift; sourceTree = "<group>"; };
+		EEDF2B179D275F16EBA1C8D7 /* Native.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Native.c; sourceTree = "<group>"; };
+		F1BA399C2D8B1CA5BDFAC3FC /* Native.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Native.h; sourceTree = "<group>"; };
+		F9F72E392DF712117D6866BE /* Hardware.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Hardware.swift; sourceTree = "<group>"; };
+		FBC9F73DBBF8505C02F2ACA3 /* FanControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FanControl.swift; sourceTree = "<group>"; };
+		FE8548DE95E3ACA864AB0A0B /* StatusBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBar.swift; sourceTree = "<group>"; };
+		FF7DAAB15FCC64A808DDAE32 /* MiniStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniStatus.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		5CF7F74024FB0BCE64B78281 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				136E87CCA90C61B8A4A09A5B /* libsqlite3.tbd in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		01C7405BBBCD7EF3F0D6E4BD /* DiskMonster */ = {
+			isa = PBXGroup;
+			children = (
+				5F695DC17AF069E5E0692011 /* AdvancedMaintenance.swift */,
+				7190A2A40B05049407754CCD /* Analysis.swift */,
+				39494DBE7A529A7DC241C57A /* App.swift */,
+				A06CA80DFD09FAF6017E6570 /* AppRules.swift */,
+				876FED0444D024D7DB5C7F17 /* Apps.swift */,
+				57EF6B8C6D16235502DA8CB4 /* Assets.xcassets */,
+				8DBBEBF9CA97C13BF403EF9D /* Clean.swift */,
+				38CA69D7A261F15986B10549 /* Components.swift */,
+				CA500994BE6860A5D05B2D68 /* Disk.swift */,
+				FBC9F73DBBF8505C02F2ACA3 /* FanControl.swift */,
+				2BB65B8F3E07A787026D5997 /* Files.swift */,
+				8F190D90D19534C1CBE906EE /* Globe.metal */,
+				689184896702B47961102187 /* GuideLinks.json */,
+				226A9BB2F95CD2F5A4DD4CC7 /* Guides.swift */,
+				F9F72E392DF712117D6866BE /* Hardware.swift */,
+				0EDFBB3F41FB3A1DCB6FFE27 /* Maintenance.swift */,
+				FF7DAAB15FCC64A808DDAE32 /* MiniStatus.swift */,
+				3B617CF61F55DDCA076EB741 /* Monitor.swift */,
+				EEDF2B179D275F16EBA1C8D7 /* Native.c */,
+				F1BA399C2D8B1CA5BDFAC3FC /* Native.h */,
+				13C751D917483F0B472B1502 /* NetworkDetails.swift */,
+				4A07017EFBD889275D9873F5 /* ReadingDetail.swift */,
+				31FFA595EC5C302E4A532412 /* Status.swift */,
+				FE8548DE95E3ACA864AB0A0B /* StatusBar.swift */,
+				5C122ADEF36D32B47925BFD1 /* TrafficStore.swift */,
+				1F5396C333D28FD53AC9F82F /* Updates.swift */,
+				4B3061BD82984A8CC7359D60 /* Utilities.swift */,
+				6BFF3286338420AF7BD7CD52 /* Volumes.swift */,
+			);
+			path = DiskMonster;
+			sourceTree = "<group>";
+		};
+		590065EB8B9638380D249A70 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				BDCA3A655DF62F4699AA13BB /* libsqlite3.tbd */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		80B62482AEDE822876B19F04 = {
+			isa = PBXGroup;
+			children = (
+				01C7405BBBCD7EF3F0D6E4BD /* DiskMonster */,
+				9E26D57855D37885FAE6E2A9 /* Tests */,
+				590065EB8B9638380D249A70 /* Frameworks */,
+				A7E0FA0B56E4C33B5EFEC030 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		9E26D57855D37885FAE6E2A9 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				2CBF09F11F7A9B954D657812 /* DiskMonsterTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		A7E0FA0B56E4C33B5EFEC030 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				40B06ACD26ACC50DD33D228A /* DiskMonster.app */,
+				0F28543207170F5E7C680190 /* DiskMonsterTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		7F35B631BC587D1FC75601E1 /* DiskMonsterTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 85F6262AFCDD8BA4557F9EE7 /* Build configuration list for PBXNativeTarget "DiskMonsterTests" */;
+			buildPhases = (
+				FFA3A630017808216541F152 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				74E55A73F4E402FA77298A5C /* PBXTargetDependency */,
+			);
+			name = DiskMonsterTests;
+			packageProductDependencies = (
+			);
+			productName = DiskMonsterTests;
+			productReference = 0F28543207170F5E7C680190 /* DiskMonsterTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		D4C4B7FD99F8A9F6229D26ED /* DiskMonster */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 37A4C3B6F8A71B19FE0D723E /* Build configuration list for PBXNativeTarget "DiskMonster" */;
+			buildPhases = (
+				84B3C02248831EBBE9EA636A /* Sources */,
+				7CB0BFEB5D4248AEAE409DA9 /* Resources */,
+				5CF7F74024FB0BCE64B78281 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DiskMonster;
+			packageProductDependencies = (
+			);
+			productName = DiskMonster;
+			productReference = 40B06ACD26ACC50DD33D228A /* DiskMonster.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		319319A84066726AE8463461 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 0B04FEFEFE50266E83C75DEC /* Build configuration list for PBXProject "DiskMonster" */;
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				"zh-Hans",
+			);
+			mainGroup = 80B62482AEDE822876B19F04;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A7E0FA0B56E4C33B5EFEC030 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D4C4B7FD99F8A9F6229D26ED /* DiskMonster */,
+				7F35B631BC587D1FC75601E1 /* DiskMonsterTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		7CB0BFEB5D4248AEAE409DA9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6CA0491028342CC5A777C5B8 /* Assets.xcassets in Resources */,
+				8835C28C001ED790C43AC93E /* GuideLinks.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		84B3C02248831EBBE9EA636A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				23BB75327B506EC26183D8BC /* AdvancedMaintenance.swift in Sources */,
+				82DC1D42F1D14EE30E26AA26 /* Analysis.swift in Sources */,
+				39878B330F60311479F7556A /* App.swift in Sources */,
+				544C31666C208F957919321E /* AppRules.swift in Sources */,
+				2428481D88A11D45BF76393A /* Apps.swift in Sources */,
+				A4CD5B7B55CC575ACDFD7B32 /* Clean.swift in Sources */,
+				7C653C5B41B55E2903241567 /* Components.swift in Sources */,
+				8CA6C9B73835DA7DDC73661B /* Disk.swift in Sources */,
+				5C11D65666948D74513A00A8 /* FanControl.swift in Sources */,
+				F6921A3DFA752F23FA65557C /* Files.swift in Sources */,
+				50989DCE5558FEA3B970CC74 /* Globe.metal in Sources */,
+				E014087BC3992FFBC0CB957F /* Guides.swift in Sources */,
+				2FD882BEC05AF39022613FE0 /* Hardware.swift in Sources */,
+				5CE1A7F27BA29738DAEA27EA /* Maintenance.swift in Sources */,
+				6C28CC75076E6BCEF038A48D /* MiniStatus.swift in Sources */,
+				0AAF43DC5D671A3C6BC61927 /* Monitor.swift in Sources */,
+				7BE3413E5844256AC32B1128 /* Native.c in Sources */,
+				679352E92A785D7DD44A9517 /* NetworkDetails.swift in Sources */,
+				D511BE3646BB51B26E4BEAE1 /* ReadingDetail.swift in Sources */,
+				F3CE6BC830EE46C6247A1C16 /* Status.swift in Sources */,
+				B4648C8E842B541A23CCB53C /* StatusBar.swift in Sources */,
+				C2855FD95D6159130A380D59 /* TrafficStore.swift in Sources */,
+				B944B144512F4DA2FC75E5EA /* Updates.swift in Sources */,
+				D3A8049C6D67137C079E8F4A /* Utilities.swift in Sources */,
+				12A7D0C07CEF202AAFC911C0 /* Volumes.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FFA3A630017808216541F152 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				940AF0DD6EB79B1AA4287C78 /* DiskMonsterTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		74E55A73F4E402FA77298A5C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D4C4B7FD99F8A9F6229D26ED /* DiskMonster */;
+			targetProxy = 68FEC055BA27D21EC1B81F8B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		2E05B93E10BB25988E55D91E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.diskmonster.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Disk Monster.app/Contents/MacOS/Disk Monster";
+			};
+			name = Debug;
+		};
+		3DB123CA0EAB3360ADED6D63 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 12;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.9.1;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		47F72046A7B2F0651846082F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.diskmonster.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Disk Monster.app/Contents/MacOS/Disk Monster";
+			};
+			name = Release;
+		};
+		7F76092D6BA06579020AEE16 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Disk Monster";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.diskmonster.app;
+				PRODUCT_MODULE_NAME = DiskMonster;
+				PRODUCT_NAME = "Disk Monster";
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = DiskMonster/Native.h;
+			};
+			name = Debug;
+		};
+		BA132A2D17FA35351C756B1B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Disk Monster";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.diskmonster.app;
+				PRODUCT_MODULE_NAME = DiskMonster;
+				PRODUCT_NAME = "Disk Monster";
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = DiskMonster/Native.h;
+			};
+			name = Release;
+		};
+		CB3C66B6E56A27945AEAFFC7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 12;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.9.1;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0B04FEFEFE50266E83C75DEC /* Build configuration list for PBXProject "DiskMonster" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CB3C66B6E56A27945AEAFFC7 /* Debug */,
+				3DB123CA0EAB3360ADED6D63 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		37A4C3B6F8A71B19FE0D723E /* Build configuration list for PBXNativeTarget "DiskMonster" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7F76092D6BA06579020AEE16 /* Debug */,
+				BA132A2D17FA35351C756B1B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		85F6262AFCDD8BA4557F9EE7 /* Build configuration list for PBXNativeTarget "DiskMonsterTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2E05B93E10BB25988E55D91E /* Debug */,
+				47F72046A7B2F0651846082F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 319319A84066726AE8463461 /* Project object */;
+}
