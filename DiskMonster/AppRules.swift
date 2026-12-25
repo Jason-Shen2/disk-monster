@@ -17,10 +17,15 @@ struct FilePolicy {
     func inUse(_ runningIDs: Set<String>) -> Bool { !runningIDs.isDisjoint(with: bundleIDs) }
 }
 
-struct AppRule {
-    let slug: String
+/// Disk Monster's built-in offline app safety policy catalog.
+/// Rules separate rebuildable caches from user data, profiles, and shared vendor directories.
+struct AppRule: Identifiable {
+    let id: String
+    let name: String
+    let englishName: String
     let ids: [String]
     let advice: String
+    let englishAdvice: String
     var engine: String?
     var browser: String?
     var extraCaches: [String] = []
@@ -28,82 +33,163 @@ struct AppRule {
     var logs: [String] = []
     var vendor = false
 
+    var displayName: String { L10n.isEnglish ? englishName : name }
+    var localizedAdvice: String { L10n.isEnglish ? englishAdvice : advice }
+
     static let catalog: [AppRule] = [
         .init(
-            slug: "vscode", ids: ["com.microsoft.VSCode"], advice: "请先保存编辑中的内容。保留 Code/User、扩展和项目内的 .vscode 配置。",
+            id: "vscode", name: "VS Code", englishName: "VS Code",
+            ids: ["com.microsoft.VSCode"],
+            advice: "请先保存编辑中的内容。保留 Code/User、扩展和项目内的 .vscode 配置。",
+            englishAdvice: "Save open editors first. User settings, extensions, and workspace .vscode configs are preserved.",
             engine: "Code", preserve: ["Application Support/Code/User", ".vscode/extensions"]),
         .init(
-            slug: "cursor", ids: ["com.todesktop.230313mzl4w4u92"], advice: "保留工作区状态、扩展和项目规则。卸载编辑器不会移除 Cursor CLI。",
+            id: "cursor", name: "Cursor", englishName: "Cursor",
+            ids: ["com.todesktop.230313mzl4w4u92"],
+            advice: "保留工作区状态、扩展和项目规则。卸载编辑器不会移除 Cursor CLI。",
+            englishAdvice: "Workspace state, extensions, and rules are preserved. Removing the app does not touch Cursor CLI.",
             engine: "Cursor", extraCaches: ["Caches/cursor-compile-cache"],
             preserve: ["Application Support/Cursor/User", ".cursor/extensions"]),
         .init(
-            slug: "claude", ids: ["com.anthropic.claudefordesktop"],
-            advice: "保留桌面 MCP 配置。Claude Code 的设置和会话独立于桌面应用。", engine: "Claude",
+            id: "claude", name: "Claude", englishName: "Claude",
+            ids: ["com.anthropic.claudefordesktop"],
+            advice: "保留桌面 MCP 配置。Claude Code 的设置和会话独立于桌面应用。",
+            englishAdvice: "Desktop MCP configuration is preserved. Claude Code CLI settings and sessions remain untouched.",
+            engine: "Claude",
             preserve: ["Application Support/Claude/claude_desktop_config.json"]),
         .init(
-            slug: "chatgpt", ids: ["com.openai.chat", "com.openai.codex"],
-            advice: "请先核实对话已同步。本地对话和 Codex 命令行数据会保留。", extraCaches: ["Caches/ChatGPTHelper"],
+            id: "chatgpt", name: "ChatGPT", englishName: "ChatGPT",
+            ids: ["com.openai.chat", "com.openai.codex"],
+            advice: "请先核实对话已同步。本地对话和 Codex 命令行数据会保留。",
+            englishAdvice: "Verify chats are synced. Local chat storage and Codex CLI directories are preserved.",
+            extraCaches: ["Caches/ChatGPTHelper"],
             preserve: ["Application Support/com.openai.chat"]),
         .init(
-            slug: "notion", ids: ["notion.id"], advice: "请在网页端核实最近编辑已同步。离线页面和本地设置会保留。", engine: "Notion",
+            id: "notion", name: "Notion", englishName: "Notion",
+            ids: ["notion.id"],
+            advice: "请在网页端核实最近编辑已同步。离线页面和本地设置会保留。",
+            englishAdvice: "Confirm recent edits are synced online. Offline pages and local settings are preserved.",
+            engine: "Notion",
             extraCaches: ["Application Support/Caches/notion-updater"], logs: ["Notion"]),
         .init(
-            slug: "slack", ids: ["com.tinyspeck.slackmacgap"], advice: "保留本地工作区和沙盒数据。卸载前请确认可重新登录工作区。",
+            id: "slack", name: "Slack", englishName: "Slack",
+            ids: ["com.tinyspeck.slackmacgap"],
+            advice: "保留本地工作区和沙盒数据。卸载前请确认可重新登录工作区。",
+            englishAdvice: "Local workspace state and sandbox data are preserved. Ensure you can re-authenticate before uninstalling.",
             engine: "Slack", logs: ["Slack"]),
         .init(
-            slug: "discord", ids: ["com.hnc.Discord"], advice: "本地设置和登录数据会保留，旧更新器缓存单独列出。", engine: "discord",
+            id: "discord", name: "Discord", englishName: "Discord",
+            ids: ["com.hnc.Discord"],
+            advice: "本地设置和登录数据会保留，旧更新器缓存单独列出。",
+            englishAdvice: "Local settings and login tokens are preserved; updater caches are listed separately.",
+            engine: "discord",
             extraCaches: ["Caches/com.discord.discord.ShipIt"]),
         .init(
-            slug: "obsidian", ids: ["md.obsidian"], advice: "只检查应用缓存。不会扫描笔记库或其中的 .obsidian 配置。", engine: "obsidian"),
+            id: "obsidian", name: "Obsidian", englishName: "Obsidian",
+            ids: ["md.obsidian"],
+            advice: "只检查应用缓存。不会扫描笔记库或其中的 .obsidian 配置。",
+            englishAdvice: "Only checks Electron app caches. Your markdown vaults and .obsidian settings are never touched.",
+            engine: "obsidian"),
         .init(
-            slug: "figma", ids: ["com.figma.Desktop"], advice: "请先同步草稿并退出 FigmaAgent。保留字体助手和本地文档。", engine: "Figma",
+            id: "figma", name: "Figma", englishName: "Figma",
+            ids: ["com.figma.Desktop"],
+            advice: "请先同步草稿并退出 FigmaAgent。保留字体助手和本地文档。",
+            englishAdvice: "Sync drafts and quit FigmaAgent first. Font helper and local documents are preserved.",
+            engine: "Figma",
             extraCaches: ["Caches/com.figma.agent"]),
         .init(
-            slug: "chrome", ids: ["com.google.Chrome"], advice: "个人资料、书签、密码和其他 Google 软件共用的更新服务会保留。",
+            id: "chrome", name: "Google Chrome", englishName: "Google Chrome",
+            ids: ["com.google.Chrome"],
+            advice: "个人资料、书签、密码和其他 Google 软件共用的更新服务会保留。",
+            englishAdvice: "Profiles, bookmarks, passwords, and shared Google updater services are preserved.",
             browser: "Google/Chrome", extraCaches: ["Caches/Google/Chrome"]),
         .init(
-            slug: "microsoft-edge", ids: ["com.microsoft.edgemac"], advice: "收藏夹、密码、扩展和其他 Microsoft 软件的数据会保留。",
+            id: "microsoft-edge", name: "Microsoft Edge", englishName: "Microsoft Edge",
+            ids: ["com.microsoft.edgemac"],
+            advice: "收藏夹、密码、扩展和其他 Microsoft 软件的数据会保留。",
+            englishAdvice: "Favorites, passwords, extensions, and shared Microsoft folders are preserved.",
             browser: "Microsoft Edge", extraCaches: ["Caches/Microsoft Edge"]),
         .init(
-            slug: "brave", ids: ["com.brave.Browser"], advice: "先备份钱包恢复信息。保留个人资料、钱包和奖励数据。",
+            id: "brave", name: "Brave", englishName: "Brave",
+            ids: ["com.brave.Browser"],
+            advice: "先备份钱包恢复信息。保留个人资料、钱包和奖励数据。",
+            englishAdvice: "Back up wallet recovery phrases first. Profiles, wallet, and rewards data are preserved.",
             browser: "BraveSoftware/Brave-Browser", extraCaches: ["Caches/BraveSoftware/Brave-Browser"]),
         .init(
-            slug: "arc", ids: ["company.thebrowser.Browser"], advice: "请另行备份侧边栏、扩展和密码。个人资料不会当作缓存处理。",
+            id: "arc", name: "Arc", englishName: "Arc",
+            ids: ["company.thebrowser.Browser"],
+            advice: "请另行备份侧边栏、扩展和密码。个人资料不会当作缓存处理。",
+            englishAdvice: "Back up spaces, extensions, and passwords separately. User profiles are never treated as caches.",
             browser: "Arc/User Data", extraCaches: ["Caches/Arc", "Caches/CloudKit/company.thebrowser.Browser"]),
         .init(
-            slug: "firefox", ids: ["org.mozilla.firefox"], advice: "保留书签、扩展、密码和 Mozilla 共用目录。",
+            id: "firefox", name: "Firefox", englishName: "Firefox",
+            ids: ["org.mozilla.firefox"],
+            advice: "保留书签、扩展、密码和 Mozilla 共用目录。",
+            englishAdvice: "Bookmarks, extensions, passwords, and shared Mozilla directories are preserved.",
             extraCaches: ["Caches/Firefox", "Caches/Mozilla/updates/Applications/Firefox"],
             preserve: ["Application Support/Firefox/Profiles"]),
         .init(
-            slug: "wechat", ids: ["com.tencent.xinWeChat"], advice: "微信 4 只检查各账号的缓存和头像。聊天数据库、收到的文件和媒体会保留。请先验证聊天备份。"),
+            id: "wechat", name: "微信", englishName: "WeChat",
+            ids: ["com.tencent.xinWeChat"],
+            advice: "微信 4 只检查各账号的缓存和头像。聊天数据库、收到的文件和媒体会保留。请先验证聊天备份。",
+            englishAdvice: "Only inspects per-account cache and avatar temp folders. Chat databases, attachments, and media stay protected."),
         .init(
-            slug: "spotify", ids: ["com.spotify.client"], advice: "离线歌曲和播客位于支持目录，重装后可能需要重新下载。",
+            id: "spotify", name: "Spotify", englishName: "Spotify",
+            ids: ["com.spotify.client"],
+            advice: "离线歌曲和播客位于支持目录，重装后可能需要重新下载。",
+            englishAdvice: "Offline tracks and podcasts live in Application Support and would need re-downloading if removed.",
             extraCaches: ["Caches/com.spotify.client.helper"], preserve: ["Application Support/Spotify"]),
         .init(
-            slug: "ollama", ids: ["com.electron.ollama", "com.ollama.ollama"],
-            advice: "先停止推理服务。保留模型，不跟随 OLLAMA_MODELS 到其他目录。", preserve: [".ollama/models"]),
+            id: "ollama", name: "Ollama", englishName: "Ollama",
+            ids: ["com.electron.ollama", "com.ollama.ollama"],
+            advice: "先停止推理服务。保留模型，不跟随 OLLAMA_MODELS 到其他目录。",
+            englishAdvice: "Stop the inference daemon first. Local model weights are kept read-only.",
+            preserve: [".ollama/models"]),
         .init(
-            slug: "lm-studio", ids: ["ai.elementlabs.lmstudio"], advice: "先关闭推理服务。保留模型与自定义存储位置。",
+            id: "lm-studio", name: "LM Studio", englishName: "LM Studio",
+            ids: ["ai.elementlabs.lmstudio"],
+            advice: "先关闭推理服务。保留模型与自定义存储位置。",
+            englishAdvice: "Stop the local server first. Downloaded models and custom model folders stay protected.",
             preserve: [".lmstudio/models"]),
-        .init(slug: "telegram", ids: ["ru.keepcoder.Telegram"], advice: "先核实本地下载和私密聊天。保留沙盒和共享容器。"),
         .init(
-            slug: "1password", ids: ["com.1password.1password", "com.agilebits.onepassword7"],
-            advice: "先在其他设备验证可访问保险库。密钥、共享数据和沙盒均保留。", logs: ["1Password"]),
+            id: "telegram", name: "Telegram", englishName: "Telegram",
+            ids: ["ru.keepcoder.Telegram"],
+            advice: "先核实本地下载和私密聊天。保留沙盒和共享容器。",
+            englishAdvice: "Verify local downloads and secret chats before uninstalling. Sandbox containers are preserved."),
         .init(
-            slug: "docker", ids: ["com.docker.docker"],
-            advice: "先备份并验证数据卷和镜像。请打开 Docker Desktop，在 Troubleshoot 中使用 Uninstall。保留共享 CLI 配置。", vendor: true),
+            id: "1password", name: "1Password", englishName: "1Password",
+            ids: ["com.1password.1password", "com.agilebits.onepassword7"],
+            advice: "先在其他设备验证可访问保险库。密钥、共享数据和沙盒均保留。",
+            englishAdvice: "Confirm vault access on another device first. Keys, shared containers, and vaults stay protected.",
+            logs: ["1Password"]),
         .init(
-            slug: "zoom", ids: ["us.zoom.xos"], advice: "请先备份本地录像，再打开 Zoom，在应用菜单中选择卸载，以一并处理系统辅助工具。", vendor: true),
+            id: "docker", name: "Docker Desktop", englishName: "Docker Desktop",
+            ids: ["com.docker.docker"],
+            advice: "先备份并验证数据卷和镜像。请打开 Docker Desktop，在 Troubleshoot 中使用 Uninstall。保留共享 CLI 配置。",
+            englishAdvice: "Back up volumes and images first, then run Uninstall from Docker Desktop → Troubleshoot.",
+            vendor: true),
+        .init(
+            id: "zoom", name: "Zoom", englishName: "Zoom",
+            ids: ["us.zoom.xos"],
+            advice: "请先备份本地录像，再打开 Zoom，在应用菜单中选择卸载，以一并处理系统辅助工具。",
+            englishAdvice: "Back up local recordings first, then use Zoom's built-in Uninstall menu item to remove helpers cleanly.",
+            vendor: true),
     ]
 
     static func match(_ id: String) -> Self? { catalog.first { $0.ids.contains(id) } }
+
+    /// Standard Chromium / Electron cache subdirectories that can be rebuilt safely.
     static let commonCaches = ["Cache", "Code Cache", "GPUCache", "DawnGraphiteCache", "DawnWebGPUCache"]
-    // Filesystem locations verified against Mole 579a143 (lib/uninstall/review.sh and lib/clean/user.sh).
-    // Some applications keep offline or live data in their nominal cache folders.
-    static let retainedCacheRoots = Set([
-        "com.spotify.client", "com.raycast.macos", "mullvadbrowser", "buzz", "deno", "mbx", "typescript",
-        "com.ardia.browser",
-    ])
+
+    /// macOS apps and runtimes known to store live offline media, indexes, or toolchain state inside ~/Library/Caches.
+    private static let offlineMediaCaches: Set<String> = ["com.spotify.client"]
+    private static let developerRuntimeCaches: Set<String> = ["deno", "typescript"]
+    private static let activeAppStateCaches: Set<String> = [
+        "com.raycast.macos", "mullvadbrowser", "buzz", "mbx", "com.ardia.browser",
+    ]
+    static let retainedCacheRoots: Set<String> =
+        offlineMediaCaches.union(developerRuntimeCaches).union(activeAppStateCaches)
+
     static func retainCache(_ relative: String) -> Bool {
         let parts = relative.lowercased().split(separator: "/")
         guard parts.count >= 3, parts[0] == "library", parts[1] == "caches" else { return false }
@@ -111,12 +197,13 @@ struct AppRule {
             || (parts[2] == "homebrew" && (parts.count < 4 || parts[3] != "downloads"))
     }
 
-    static let sharedParents = Set([
+    /// Multi-app vendor parent containers under ~/Library/Caches that must never be deleted wholesale.
+    static let sharedParents: Set<String> = [
         "google", "mozilla", "bravesoftware", "cloudkit", "microsoft", "adobe", "com.apple.cloudkit",
         "com.apple.bird",
-    ])
+    ]
 
-    // All relative paths below are compiled into the app. No remote instructions, substring matches or wildcards.
+    /// All relative paths below are statically compiled into the app with no remote scripts or wildcards.
     func cachePaths(base: URL) -> [String] {
         if vendor { return [] }
         var paths = extraCaches
@@ -130,17 +217,17 @@ struct AppRule {
                 for profile in children(root) where Identity(profile)?.directory == true {
                     let name = profile.lastPathComponent
                     guard name == "Default" || name.wholeMatch(of: #/Profile [0-9]+/#) != nil else { continue }
-                    let shaders = slug == "chrome" ? ["DawnCache", "GrShaderCache", "GraphiteDawnCache"] : []
+                    let shaders = id == "chrome" ? ["DawnCache", "GrShaderCache", "GraphiteDawnCache"] : []
                     paths += (Self.commonCaches + shaders).map { "Application Support/\(browser)/\(name)/\($0)" }
                 }
-                if slug == "chrome" {
+                if id == "chrome" {
                     paths += ["ShaderCache", "GrShaderCache", "GraphiteDawnCache"].map {
                         "Application Support/\(browser)/\($0)"
                     }
                 }
             }
         }
-        if slug == "wechat" {
+        if id == "wechat" {
             let prefix = "Containers/com.tencent.xinWeChat/Data/Documents/xwechat_files"
             let root = base.appendingPathComponent("Library/" + prefix)
             if Self.physical(root, base) {
@@ -157,6 +244,7 @@ struct AppRule {
     static func physical(_ url: URL, _ base: URL) -> Bool {
         url.inside(base) && url.standardizedFileURL.path == url.resolvingSymlinksInPath().path
     }
+
     static func allowedWeChatCache(_ relative: String) -> Bool {
         relative.wholeMatch(
             of:
@@ -198,7 +286,7 @@ extension AppRule {
         if let rule {
             for path in rule.cachePaths(base: base) { check(path, .cache, "退出应用后可重建") }
             for name in rule.logs { check("Logs/" + name, .log, "移除后无法查看历史诊断信息") }
-            for path in rule.preserve { check(path, .keep, rule.advice) }
+            for path in rule.preserve { check(path, .keep, rule.localizedAdvice) }
         }
         return found
     }

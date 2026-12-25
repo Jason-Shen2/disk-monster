@@ -45,34 +45,37 @@ extension Monitor {
         return [
             Metric(
                 label: "CPU", symbol: "cpu", value: String(Int(cpu)),
-                note: "\(ProcessInfo.processInfo.activeProcessorCount) 核" + loadText,
+                note: "\(ProcessInfo.processInfo.activeProcessorCount) \(L10n.bi("核", "cores"))" + loadText,
                 color: mint, badge: temperature(sensors.cpu), unit: "%", history: history[0], cores: coreLoads),
             Metric(
                 label: "GPU", symbol: "display", value: gpu.map { String(Int($0)) } ?? "—",
-                note: sensors.gpuWatts.map { String(format: "GPU 功耗 %.1f W", $0) }
-                    ?? (gpu == nil ? "设备未提供读数" : chip),
+                note: sensors.gpuWatts.map { String(format: "GPU %.1f W", $0) }
+                    ?? (gpu == nil ? L10n.bi("设备未提供读数", "Not reported") : chip),
                 color: amber, badge: temperature(sensors.gpu), unit: gpu == nil ? "" : "%",
                 history: gpu == nil ? [] : history[1]),
             Metric(
-                label: "内存", symbol: "memorychip", value: String(Int(memory)), note: ramNote, color: violet,
+                label: L10n.bi("内存", "Memory"), symbol: "memorychip", value: String(Int(memory)), note: ramNote, color: violet,
                 badge: pressureLabel, unit: "%", history: history[2]),
             Metric(
-                label: hardwareBattery.cycles.map { "电池 · \($0) 次循环" } ?? "电池", symbol: "battery.75",
-                value: battery.percent.map(String.init) ?? "交流电",
+                label: hardwareBattery.cycles.map { L10n.bi("电池 · \($0) 次循环", "Battery · \($0) cycles") } ?? L10n.bi("电池", "Battery"),
+                symbol: "battery.75",
+                value: battery.percent.map(String.init) ?? L10n.bi("交流电", "AC"),
                 note: [flow ?? battery.source, adapter].compactMap { $0 }.joined(separator: "　"),
-                color: mint, badge: hardwareBattery.health.map { "容量 \($0)%" },
+                color: mint, badge: hardwareBattery.health.map { L10n.bi("容量 \($0)%", "Health \($0)%") },
                 unit: battery.percent == nil ? "" : "%",
                 fraction: battery.percent.map { Double($0) / 100 }),
             Metric(
-                label: "可用空间", symbol: "internaldrive", value: disk.0, note: diskNote, color: blue,
+                label: L10n.bi("可用空间", "Storage"), symbol: "internaldrive", value: disk.0, note: diskNote, color: blue,
                 badge: capacity > 0 ? bytes(capacity) : nil, unit: disk.1,
                 fraction: capacity > 0 ? 1 - Double(free) / Double(capacity) : nil),
             Metric(
-                label: "网络", symbol: "network", value: transfer.0, note: "上传 " + bytes(Int64(upload)) + "/s",
+                label: L10n.bi("网络", "Network"), symbol: "network", value: transfer.0,
+                note: L10n.bi("上传 ", "Up ") + bytes(Int64(upload)) + "/s",
                 color: blue, badge: interface, unit: transfer.1 + "/s", history: history[3],
                 secondaryHistory: uploadHistory),
             Metric(
-                label: "散热", symbol: "fan", value: fanLabel, note: "系统热状态　" + thermal,
+                label: L10n.bi("散热", "Thermal"), symbol: "fan", value: fanLabel,
+                note: L10n.bi("系统热状态　", "Thermal　") + thermal,
                 color: amber, badge: fanLevel, unit: fanValue == nil ? "" : "RPM",
                 fraction: sensors.fanMax.flatMap { upper in fanValue.map { $0 / upper } }),
         ]
@@ -247,7 +250,15 @@ struct ProcessRows: View {
     @State private var pendingQuit: AppUsage?
     @State private var quitError = false
     var small = false
-    let titles = ["名称", "内存", "% CPU", "功耗", "PID"]
+    var titles: [String] {
+        [
+            L10n.bi("名称", "Process"),
+            L10n.bi("内存", "Memory"),
+            "% CPU",
+            L10n.bi("功耗", "Power"),
+            "PID",
+        ]
+    }
     var rows: [AppUsage] {
         monitor.usage.filter {
             query.isEmpty || $0.name.localizedCaseInsensitiveContains(query) || String($0.id).contains(query)
@@ -271,7 +282,7 @@ struct ProcessRows: View {
         VStack(spacing: 0) {
             if !small {
                 HStack {
-                    Text("进程").font(.system(size: 13, weight: .semibold))
+                    Text(L10n.bi("进程", "Processes")).font(.system(size: 13, weight: .semibold))
                     Text("\(rows.count)").font(.caption.monospacedDigit()).foregroundStyle(.secondary)
                     Spacer()
                     ProcessSearchField(text: $query).frame(width: 185, height: 23)
@@ -417,7 +428,7 @@ struct Dashboard: View {
                 ProcessRows()
                 ActivityLine()
             }
-        }.padding(.horizontal, 17).padding(.bottom, 13)
+        }.padding(.horizontal, 18).padding(.top, 20).padding(.bottom, 13)
             .onAppear { monitor.watch(true) }.onDisappear { monitor.watch(false) }
     }
 }
@@ -466,12 +477,16 @@ struct FanStatusText: View {
 struct HealthOverview: View {
     @EnvironmentObject private var monitor: Monitor
     var compact = false
-    private var grade: String { monitor.score >= 88 ? "状态良好" : monitor.score >= 65 ? "留意资源占用" : "负载偏高" }
-    private var tint: Color { monitor.score >= 88 ? .mint : .orange }
+    private var grade: String {
+        monitor.score >= 88
+            ? L10n.tr("status.health.good")
+            : monitor.score >= 65 ? L10n.tr("status.health.watch") : L10n.tr("status.health.high")
+    }
+    private var tint: Color { monitor.score >= 88 ? MonsterTheme.mint : monitor.score >= 65 ? MonsterTheme.amber : MonsterTheme.coral }
     var body: some View {
         HStack(alignment: .center, spacing: 12) {
             VStack(alignment: .leading, spacing: compact ? 4 : 8) {
-                Label("系统状态", systemImage: "waveform.path.ecg").font(.system(size: 11, weight: .semibold))
+                Label(L10n.tr("status.health.title"), systemImage: "waveform.path.ecg").font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(.secondary)
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                     Text("\(monitor.score)").font(.system(size: compact ? 32 : 43, weight: .semibold))
@@ -484,15 +499,16 @@ struct HealthOverview: View {
             }
             Spacer(minLength: 0)
             ZStack {
-                Circle().strokeBorder(tint.opacity(0.17), lineWidth: 1)
+                Circle().strokeBorder(tint.opacity(0.18), lineWidth: 2)
                 Circle().trim(from: 0, to: Double(monitor.score) / 100)
-                    .stroke(tint.opacity(0.80), style: StrokeStyle(lineWidth: 2, lineCap: .round)).rotationEffect(
+                    .stroke(tint.opacity(0.85), style: StrokeStyle(lineWidth: 2.5, lineCap: .round)).rotationEffect(
                         .degrees(-90))
-                Globe(.status, size: compact ? 27 : 43)
-            }.frame(width: compact ? 40 : 65, height: compact ? 40 : 65)
+                MonsterMascot(mood: monitor.score >= 75 ? .healthy : .busy, size: compact ? 28 : 44)
+            }.frame(width: compact ? 42 : 66, height: compact ? 42 : 66)
                 .accessibilityHidden(true)
         }.padding(compact ? 12 : 15).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-            .background(Color(hex: 0x17343a), in: RoundedRectangle(cornerRadius: 11))
+            .background(MonsterTheme.card, in: RoundedRectangle(cornerRadius: 11))
+            .overlay(RoundedRectangle(cornerRadius: 11).strokeBorder(tint.opacity(0.22), lineWidth: 1))
     }
 }
 
@@ -502,21 +518,21 @@ private struct ActivityLine: View {
     var compact = false
     var body: some View {
         HStack(spacing: compact ? 9 : 13) {
-            sensor("video", monitor.camera, active: "摄像头活动", inactive: "摄像头空闲")
-            sensor("mic", monitor.audio, active: "麦克风活动", inactive: "麦克风空闲")
+            sensor("video", monitor.camera, active: L10n.bi("摄像头活动", "Camera Active"), inactive: L10n.bi("摄像头空闲", "Camera Idle"))
+            sensor("mic", monitor.audio, active: L10n.bi("麦克风活动", "Mic Active"), inactive: L10n.bi("麦克风空闲", "Mic Idle"))
             Spacer(minLength: 1)
             Button {
                 monitor.toggleAwake()
             } label: {
-                Label(monitor.awake ? "常亮中" : "常亮", systemImage: "cup.and.saucer").foregroundStyle(
-                    monitor.awake ? .mint : .secondary)
-            }.buttonStyle(.plain).help("保持屏幕常亮 30 分钟")
+                Label(monitor.awake ? L10n.bi("常亮中", "Awake") : L10n.bi("常亮", "Keep Awake"), systemImage: "cup.and.saucer")
+                    .foregroundStyle(monitor.awake ? MonsterTheme.mint : .secondary)
+            }.buttonStyle(.plain).help(L10n.bi("保持屏幕常亮 30 分钟", "Prevent display sleep for 30 minutes"))
             Button {
                 state.screens.startCleaning()
             } label: {
-                Label("清洁", systemImage: "paintbrush")
+                Label(L10n.bi("清洁", "Clean Screen"), systemImage: "paintbrush")
             }
-            .buttonStyle(.plain).help("进入屏幕清洁模式")
+            .buttonStyle(.plain).help(L10n.bi("进入屏幕清洁模式", "Enter screen cleaning lock"))
         }.font(.system(size: 11, weight: .medium)).padding(.horizontal, 10).frame(height: 32)
     }
 

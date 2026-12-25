@@ -1,0 +1,158 @@
+/* Disk Monster - English Localization */
+
+"app.name" = "Disk Monster";
+"app.subtitle" = "Native macOS Utility";
+"app.tagline" = "Native macOS disk cleaner, space analyzer & system monitor";
+
+/* Languages */
+"lang.section" = "Language & Appearance";
+"lang.picker" = "Interface Language";
+"lang.system" = "Follow System";
+
+/* Sidebar & Navigation */
+"sidebar.group.storage" = "Storage & Cleanup";
+"sidebar.group.system" = "Apps & System";
+"sidebar.storage.title" = "Macintosh Disk";
+"sidebar.storage.available" = "%@ free of %@";
+"sidebar.quick_actions" = "Quick Tools";
+"sidebar.settings" = "Settings";
+"sidebar.about" = "About";
+
+"nav.clean" = "Smart Clean";
+"nav.clean.hint" = "Scan caches, logs, build artifacts & installers";
+"nav.disk" = "Space Map";
+"nav.disk.hint" = "Visualize disk usage and track large files";
+"nav.ai" = "AI Workspace";
+"nav.ai.hint" = "Manage AI tool caches, models & old sessions";
+"nav.apps" = "Applications";
+"nav.apps.hint" = "Uninstall apps cleanly, check updates & login items";
+"nav.optimize" = "Optimize";
+"nav.optimize.hint" = "Audit common issues and maintain system services";
+"nav.status" = "System Monitor";
+"nav.status.hint" = "Live hardware telemetry, traffic, fans & processes";
+
+/* Clean Landing */
+"clean.hero.title" = "Feed the Disk Monster, reclaim your space";
+"clean.hero.subtitle" = "Every cleanup moves items safely to Trash after re-verifying file identities and your protection list.";
+"clean.action.scan" = "Start Smart Scan";
+"clean.action.cancel" = "Cancel Scan";
+"clean.action.review" = "Review Results";
+"clean.action.rescan" = "Rescan";
+"clean.summary.found" = "Found %@";
+"clean.summary.meta" = "%d items · %d categories";
+"clean.chip.caches" = "App & System Caches";
+"clean.chip.dev" = "Xcode & Dev Builds";
+"clean.chip.logs" = "Diagnostic Logs";
+"clean.chip.installers" = "Old Installers";
+"clean.chip.rules" = "%d App Safety Policies";
+
+/* Clean Results */
+"results.ai.title" = "AI Workspace Cleanup";
+"results.clean.title" = "Smart Scan Results";
+"results.subtitle" = "%d items · %@ total · readable files only";
+"results.search" = "Filter by name or path";
+"results.empty.title" = "No Matching Items";
+"results.cancelled.title" = "Scan Cancelled";
+"results.empty.desc" = "Adjust your search filter or run a new scan.";
+"results.selected" = "%d selected";
+"results.clear_selection" = "Clear Selection";
+"results.clean_button" = "Move to Trash · %@";
+"results.snapshots" = "Local Snapshots…";
+"results.protection" = "Protected List";
+
+/* Disk Analysis Landing */
+"disk.hero.title" = "See where every gigabyte goes";
+"disk.hero.subtitle" = "Powered by a native C walker with accurate APFS clone & hardlink deduplication. Drop any folder here to inspect.";
+"disk.action.scan_disk" = "Analyze Startup Disk";
+"disk.action.rescan" = "Rescan";
+"disk.quick.startup" = "Startup Volume";
+"disk.quick.startup.desc" = "Full-disk breakdown";
+"disk.quick.home" = "Home Folder";
+"disk.quick.home.desc" = "Inspect ~/Library & files";
+"disk.quick.volumes" = "Choose Volume…";
+"disk.quick.volumes.desc" = "External & mounted drives";
+"disk.quick.folder" = "Pick Folder…";
+"disk.quick.folder.desc" = "Or drag & drop from Finder";
+"disk.scanning.title" = "Mapping Disk Space";
+
+/* Optimize Landing */
+"optimize.hero.title" = "Keep your Mac responsive";
+"optimize.hero.subtitle" = "Run routine service maintenance, SQLite vacuuming, and health checks. Sensitive actions always require confirmation.";
+"optimize.action.start" = "Optimize Mac";
+"optimize.action.preview" = "Preview Plan";
+"optimize.action.inspect" = "Inspect Only";
+"optimize.action.last" = "Last Report";
+"optimize.action.plan" = "Default Schedule";
+"optimize.action.pick" = "Select Tasks…";
+"optimize.action.advanced" = "Advanced Maintenance…";
+"optimize.chip.quicklook" = "QuickLook & Thumbnails";
+"optimize.chip.services" = "Service Diagnostics";
+"optimize.chip.sqlite" = "Mail / Messages Vacuum";
+"optimize.chip.snapshots" = "Time Machine Snapshots";
+
+/* Apps */
+"apps.tab.uninstall" = "Uninstall";
+"apps.tab.updates" = "Updates";
+"apps.tab.startup" = "Login Items";
+"apps.rules.button" = "Safety Rules";
+"apps.rules.title" = "Built-in App Safety Policies";
+"apps.rules.subtitle" = "Disk Monster includes %d offline safety profiles to separate rebuildable caches from user data and settings.";
+"apps.rules.search" = "Search app name or Bundle ID";
+"apps.rules.vendor" = "Use Vendor Uninstaller";
+"apps.rules.cache" = "Cleanable Caches";
+"apps.rules.preserve" = "Protected Data";
+
+/* Status */
+"status.health.title" = "System Health";
+"status.health.good" = "Healthy";
+"status.health.watch" = "Moderate Load";
+"status.health.high" = "High Load";
+
+/* About */
+"about.menu" = "About Disk Monster";
+"about.goto" = "Go";
+"about.built_with" = "Built natively with SwiftUI, AppKit & C";
+"about.safety_note" = "All removals move items to Trash by default and never silently purge user data.";
+
+/* Monster Moods */
+"monster.mood.ready" = "Monster is ready to patrol your disk";
+"monster.mood.scanning" = "Sniffing out caches and build clutter…";
+"monster.mood.hungry" = "Clutter spotted — ready to chomp!";
+"monster.mood.explorer" = "Ready to map out your storage";
+"monster.mood.tuning" = "Ready to audit and tune system services";
+"monster.mood.ai" = "Inspecting AI tool caches and session logs";
+"monster.mood.healthy" = "Running smooth and cool";
+"monster.mood.busy" = "Elevated load — check active processes";
+
+/* Preferences & Safety */
+"prefs.tab.general" = "General";
+"prefs.tab.protection" = "Protected";
+"prefs.tab.legal" = "Legal";
+"prefs.display.section" = "Display & Menu Bar";
+"prefs.display.menubar" = "Show live telemetry in Menu Bar";
+"prefs.protection.empty" = "Protected paths and their parent folders cannot be removed by Disk Monster.";
+"prefs.protection.remove" = "Unprotect";
+"prefs.protection.add" = "Add File or Folder…";
+
+/* Confirm Trash */
+"trash.confirm.title" = "Confirm Move to Trash";
+"trash.confirm.subtitle" = "Review the paths below carefully. Files are moved to Trash and are not permanently deleted.";
+"trash.confirm.summary" = "%d items · %@";
+"trash.confirm.cancel" = "Cancel";
+"trash.confirm.action" = "Move to Trash";
+
+/* App Updater */
+"updater.button" = "Check for Updates…";
+"updater.checking" = "Checking for Disk Monster updates…";
+"updater.up_to_date" = "You are up to date (v%@)";
+"updater.available" = "New version v%@ available";
+"updater.unconfigured" = "No update feed is configured for this build.";
+"updater.failed" = "Update check failed: %@";
+"updater.download" = "Download Update ↗";
+
+/* Legal */
+"legal.tab.privacy" = "Privacy Policy";
+
+"about.source" = "Source on GitHub";
+"legal.tab.opensource" = "Open Source";
+"legal.opensource.summary" = "Disk Monster is an independent, free, non-commercial learning project inspired by Mole. The project source is available under GNU GPL v3.0.";

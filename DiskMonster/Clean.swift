@@ -2,45 +2,140 @@ import SwiftUI
 
 struct Landing: View {
     @EnvironmentObject var state: Workspace
+    @EnvironmentObject var l10n: LocalizationStore
     @ObservedObject var scan: Scan
+
+    private var mood: MonsterMood {
+        if scan.busy { return .scanning }
+        if scan.finished && scan.total > 0 { return .hungry }
+        return .ready
+    }
+
+    private var capabilities: [(String, String, Color)] {
+        [
+            ("internaldrive", L10n.tr("clean.chip.caches"), MonsterTheme.amber),
+            ("hammer.fill", L10n.tr("clean.chip.dev"), MonsterTheme.sky),
+            ("doc.text.magnifyingglass", L10n.tr("clean.chip.logs"), MonsterTheme.violet),
+            ("shippingbox.fill", L10n.tr("clean.chip.installers"), MonsterTheme.coral),
+            ("shield.checkered", L10n.tr("clean.chip.rules", AppRule.catalog.count), MonsterTheme.mint),
+        ]
+    }
+
     var body: some View {
-        GeometryReader { geo in
-            let h = geo.size.height
-            let busy = scan.busy
-            let done = scan.finished
-            Globe(.clean, size: min(300, h * 0.316), spinning: busy)
-                .position(x: geo.size.width / 2, y: h * 0.443)
-            VStack(spacing: 9) {
-                if busy {
-                    ProgressView().controlSize(.small)
-                    Text(scan.progress ?? "").lineLimit(1).truncationMode(.middle).foregroundStyle(.secondary)
-                } else if done {
-                    Text("共 " + bytes(scan.total)).font(.system(size: 24, weight: .semibold)).monospacedDigit()
-                    HStack(spacing: 5) {
-                        Text("\(scan.entries.count) 项 \(Set(scan.entries.map(\.group)).count) 类 ·").foregroundStyle(
-                            .secondary)
-                        Button("重新扫描") { scan.start(.clean) }.buttonStyle(.plain).foregroundStyle(Page.clean.tint)
-                    }.font(.system(size: 11))
-                } else {
-                    Text("扫描缓存与日志，找回磁盘空间")
-                        .font(.custom("Songti SC", size: 15)).tracking(1.2).foregroundStyle(.white.opacity(0.86))
+        ScrollView {
+            VStack(spacing: 26) {
+                // Hero workbench card
+                VStack(spacing: 20) {
+                    MonsterMascot(mood: mood, size: 136, active: scan.busy)
+
+                    VStack(spacing: 8) {
+                        if scan.busy {
+                            Text(L10n.tr("monster.mood.scanning"))
+                                .font(.system(size: 20, weight: .semibold, design: .rounded))
+                            HStack(spacing: 8) {
+                                ProgressView().controlSize(.small)
+                                Text(scan.progress ?? "")
+                                    .lineLimit(1)
+                                    .truncationMode(.middle)
+                                    .foregroundStyle(.secondary)
+                            }
+                            .font(.callout)
+                        } else if scan.finished {
+                            Text(L10n.tr("clean.summary.found", bytes(scan.total)))
+                                .font(.system(size: 28, weight: .bold, design: .rounded))
+                                .monospacedDigit()
+                            Text(
+                                L10n.tr(
+                                    "clean.summary.meta",
+                                    scan.entries.count,
+                                    Set(scan.entries.map(\.group)).count
+                                )
+                            )
+                            .font(.callout)
+                            .foregroundStyle(.secondary)
+                        } else {
+                            Text(L10n.tr("clean.hero.title"))
+                                .font(.system(size: 24, weight: .bold, design: .rounded))
+                            Text(L10n.tr("clean.hero.subtitle"))
+                                .font(.callout)
+                                .foregroundStyle(.secondary)
+                                .multilineTextAlignment(.center)
+                                .frame(maxWidth: 480)
+                        }
+                    }
+
+                    HStack(spacing: 12) {
+                        Button(
+                            scan.busy
+                                ? L10n.tr("clean.action.cancel")
+                                : scan.finished
+                                    ? L10n.tr("clean.action.review")
+                                    : L10n.tr("clean.action.scan")
+                        ) {
+                            if scan.busy {
+                                scan.cancel()
+                            } else if scan.finished {
+                                state.details = true
+                            } else {
+                                scan.start(.clean)
+                            }
+                        }
+                        .buttonStyle(Primary(accent: scan.busy ? MonsterTheme.coral : MonsterTheme.amber))
+
+                        if scan.finished && !scan.busy {
+                            Button(L10n.tr("clean.action.rescan")) {
+                                scan.start(.clean)
+                            }
+                            .buttonStyle(SecondaryActionStyle())
+                        }
+                    }
                 }
-            }.frame(maxWidth: 420).position(x: geo.size.width / 2, y: h * 0.731)
-            Button(busy ? "取消扫描" : done ? "查看结果" : "扫描 Mac") {
-                if busy {
-                    scan.cancel()
-                } else if done {
-                    state.details = true
-                } else {
-                    scan.start(.clean)
+                .padding(.vertical, 36)
+                .padding(.horizontal, 28)
+                .frame(maxWidth: 680)
+                .background(MonsterTheme.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        .strokeBorder(MonsterTheme.border, lineWidth: 1)
+                )
+
+                // Capability chips grid
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 180), spacing: 10)], spacing: 10) {
+                    ForEach(capabilities.indices, id: \.self) { idx in
+                        let item = capabilities[idx]
+                        HStack(spacing: 10) {
+                            Image(systemName: item.0)
+                                .font(.system(size: 13, weight: .semibold))
+                                .foregroundStyle(item.2)
+                                .frame(width: 28, height: 28)
+                                .background(item.2.opacity(0.14), in: RoundedRectangle(cornerRadius: 7))
+                            Text(item.1)
+                                .font(.system(size: 12, weight: .medium))
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
+                            Spacer(minLength: 0)
+                        }
+                        .padding(10)
+                        .background(MonsterTheme.card, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                .strokeBorder(MonsterTheme.border, lineWidth: 1)
+                        )
+                    }
                 }
-            }.buttonStyle(Primary()).position(x: geo.size.width / 2, y: h * 0.816)
+                .frame(maxWidth: 680)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, 28)
+            .padding(.top, 56)
+            .padding(.bottom, 32)
         }
     }
 }
 
 struct Results: View {
     @EnvironmentObject var state: Workspace
+    @EnvironmentObject var l10n: LocalizationStore
     @ObservedObject var scan: Scan
     let isAI: Bool
     @AppStorage("historyDays") private var codexDays = 0
@@ -48,6 +143,7 @@ struct Results: View {
     @State private var advanced = false
     @State private var expanded = Set<String>()
     @State private var query = ""
+
     var groups: [String] {
         let order = ["缓存与临时文件", "Codex 旧会话", "Claude Code 旧会话", "工作树（仅查看）", "工具与模型（仅查看）"]
         return Set(filtered.map(\.group)).sorted { a, b in
@@ -55,6 +151,7 @@ struct Results: View {
             return total(a) > total(b)
         }
     }
+
     var filtered: [Entry] {
         query.isEmpty
             ? scan.entries
@@ -62,55 +159,71 @@ struct Results: View {
                 $0.url.path.localizedCaseInsensitiveContains(query) || $0.group.contains(query)
             }
     }
+
     func total(_ group: String) -> Int64 { filtered.filter { $0.group == group }.reduce(0) { $0 + $1.size } }
+
     var selected: [Entry] {
         scan.entries.filter { scan.selected.contains($0.id) && Safety.canTrash($0, protected: state.protected) }
     }
+
     func refresh() { scan.start(isAI ? .ai(codexDays, claude: claudeDays) : .clean) }
+
     var body: some View {
         VStack(spacing: 0) {
             Heading(
-                title: isAI ? "AI 清理与维护" : "扫描结果",
-                subtitle: "\(scan.entries.count) 项   ·   共 \(bytes(scan.total))   ·   仅统计可读取的内容"
-            ) { state.navigate(.clean) }
+                title: isAI ? L10n.tr("results.ai.title") : L10n.tr("results.clean.title"),
+                subtitle: L10n.tr("results.subtitle", scan.entries.count, bytes(scan.total)),
+                close: isAI ? nil : { state.details = false }
+            )
             if scan.busy {
                 Busy(scan: scan)
             } else {
                 HStack {
-                    TextField("搜索名称或路径", text: $query).textFieldStyle(.roundedBorder).frame(width: 210)
+                    TextField(L10n.tr("results.search"), text: $query)
+                        .textFieldStyle(.roundedBorder)
+                        .frame(width: 220)
                     Button {
                         refresh()
                     } label: {
                         Image(systemName: "arrow.clockwise")
-                    }.buttonStyle(.plain).help("重新扫描")
+                    }
+                    .buttonStyle(.plain)
+                    .help(L10n.tr("clean.action.rescan"))
                     Spacer()
                     if isAI {
                         Menu("会话保留期") {
                             Picker("Codex", selection: $codexDays) { retentionOptions(codexDays) }
                             Picker("Claude Code", selection: $claudeDays) { retentionOptions(claudeDays) }
-                        }.fixedSize()
+                        }
+                        .fixedSize()
                         Button {
                             let report = filtered.map { "- \($0.group) | \(bytes($0.size)) | \($0.url.short)" }
                                 .joined(separator: "\n")
                             NSPasteboard.general.clearContents()
-                            NSPasteboard.general.setString("# AI 清理与维护\n\n" + report, forType: .string)
+                            NSPasteboard.general.setString("# AI Workspace Cleanup\n\n" + report, forType: .string)
                         } label: {
                             Image(systemName: "document.on.document")
                         }
-                        .help("复制当前清单").disabled(filtered.isEmpty)
+                        .help("复制当前清单")
+                        .disabled(filtered.isEmpty)
                     } else {
-                        Button("本地快照…") { advanced = true }
+                        Button(L10n.tr("results.snapshots")) { advanced = true }
                     }
-                    GuideButton()
-                    SettingsLink { Label("保护清单", systemImage: "shield") }
-                }.padding(.horizontal, 20).padding(.bottom, 10)
+                    RuleCatalogButton()
+                    SettingsLink { Label(L10n.tr("results.protection"), systemImage: "shield") }
+                }
+                .padding(.horizontal, 22)
+                .padding(.bottom, 10)
+
                 if filtered.isEmpty {
                     ContentUnavailableView(
-                        scan.finished ? "没有匹配的项目" : "扫描已取消", systemImage: "magnifyingglass",
-                        description: Text("可以更改筛选条件或重新扫描。"))
+                        scan.finished ? L10n.tr("results.empty.title") : L10n.tr("results.cancelled.title"),
+                        systemImage: "magnifyingglass",
+                        description: Text(L10n.tr("results.empty.desc"))
+                    )
                 } else {
                     ScrollView {
-                        LazyVStack(spacing: 12) {
+                        LazyVStack(spacing: 10) {
                             ForEach(groups, id: \.self) { group in
                                 let items = filtered.filter { $0.group == group }
                                 let ids = Set(
@@ -140,43 +253,64 @@ struct Results: View {
                                                         Text(group).fontWeight(.semibold)
                                                         Text(
                                                             "已选 \(ids.intersection(scan.selected).count) / \(items.count)"
-                                                        ).font(.caption).foregroundStyle(.secondary)
+                                                        )
+                                                        .font(.caption)
+                                                        .foregroundStyle(.secondary)
                                                     }
-                                                    Text(items.first?.hint ?? "").font(.caption).foregroundStyle(
-                                                        .secondary)
+                                                    Text(items.first?.hint ?? "")
+                                                        .font(.caption)
+                                                        .foregroundStyle(.secondary)
                                                 }
                                                 Spacer()
                                                 Text(bytes(total(group))).monospacedDigit()
-                                                Image(systemName: open ? "chevron.up" : "chevron.down").font(
-                                                    .caption)
-                                            }.contentShape(Rectangle())
-                                        }.buttonStyle(.plain)
-                                    }.padding(14)
+                                                Image(systemName: open ? "chevron.up" : "chevron.down").font(.caption)
+                                            }
+                                            .contentShape(Rectangle())
+                                        }
+                                        .buttonStyle(.plain)
+                                    }
+                                    .padding(14)
                                     if open {
                                         ForEach(items) { entry in
                                             Divider().padding(.horizontal, 12)
                                             EntryLine(entry: entry, selection: $scan.selected)
                                         }
                                     }
-                                }.background(.white.opacity(0.047), in: RoundedRectangle(cornerRadius: 11))
+                                }
+                                .background(MonsterTheme.card, in: RoundedRectangle(cornerRadius: 11))
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 11)
+                                        .strokeBorder(MonsterTheme.border, lineWidth: 1)
+                                )
                             }
-                        }.padding(.horizontal, 20).padding(.vertical, 8)
+                        }
+                        .padding(.horizontal, 22)
+                        .padding(.vertical, 8)
                     }
                 }
                 HStack {
-                    Text("已选 \(selected.count) 项")
+                    Text(L10n.tr("results.selected", selected.count))
                     if !selected.isEmpty {
-                        Button("取消选择") { scan.selected = [] }.buttonStyle(.plain).foregroundStyle(state.page.tint)
+                        Button(L10n.tr("results.clear_selection")) { scan.selected = [] }
+                            .buttonStyle(.plain)
+                            .foregroundStyle(state.page.tint)
                     }
                     Spacer()
-                    Button("清理 · " + bytes(selected.reduce(0) { $0 + $1.size })) { state.pending = selected }
-                        .buttonStyle(Primary()).disabled(selected.isEmpty).opacity(selected.isEmpty ? 0.5 : 1)
-                }.padding(.horizontal, 20).frame(height: 68)
+                    Button(L10n.tr("results.clean_button", bytes(selected.reduce(0) { $0 + $1.size }))) {
+                        state.pending = selected
+                    }
+                    .buttonStyle(Primary(accent: isAI ? MonsterTheme.violet : MonsterTheme.amber))
+                    .disabled(selected.isEmpty)
+                    .opacity(selected.isEmpty ? 0.45 : 1)
+                }
+                .padding(.horizontal, 22)
+                .frame(height: 66)
             }
-        }.onAppear { if isAI && !scan.finished && !scan.busy { refresh() } }
-            .onChange(of: codexDays) { if isAI { refresh() } }
-            .onChange(of: claudeDays) { if isAI { refresh() } }
-            .sheet(isPresented: $advanced) { AdvancedMaintenanceView(snapshotsOnly: true) }
+        }
+        .onAppear { if isAI && !scan.finished && !scan.busy { refresh() } }
+        .onChange(of: codexDays) { if isAI { refresh() } }
+        .onChange(of: claudeDays) { if isAI { refresh() } }
+        .sheet(isPresented: $advanced) { AdvancedMaintenanceView(snapshotsOnly: true) }
     }
 
     @ViewBuilder private func retentionOptions(_ current: Int) -> some View {

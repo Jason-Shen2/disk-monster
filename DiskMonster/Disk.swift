@@ -133,7 +133,7 @@ extension DiskItem {
         case "MobileSync": return "设备备份"
         default:
             if let rule = AppRule.catalog.first(where: { $0.ids.contains(name) || $0.engine == name }) {
-                return AppGuide.all.first(where: { $0.id == rule.slug })?.title
+                return rule.displayName
             }
             return nil
         }
@@ -308,7 +308,7 @@ struct DiskView: View {
                             if listing { fileList } else { map }
                         }
                     }
-                }.padding(.horizontal, 10).padding(.bottom, 10)
+                }.padding(.horizontal, 14).padding(.top, 18).padding(.bottom, 12)
             } else {
                 landing
             }
@@ -330,55 +330,129 @@ struct DiskView: View {
         .onChange(of: grouping) { filter = nil }
     }
     var landing: some View {
-        GeometryReader { proxy in
-            let h = proxy.size.height
-            Globe(.disk, size: min(285, h * 0.36), spinning: model.busy)
-                .position(x: proxy.size.width / 2, y: h * 0.365)
-            VStack(spacing: 15) {
-                if model.busy {
-                    Text("正在探索文件夹").font(.title2.weight(.semibold))
-                    HStack(spacing: 7) {
-                        ProgressView().controlSize(.small)
-                        Text("正在扫描 " + shortPath(model.livePath ?? root.path)).lineLimit(1).truncationMode(.middle)
-                        Button {
-                            model.cancel()
-                        } label: {
-                            Image(systemName: "xmark.circle.fill")
+        ScrollView {
+            VStack(spacing: 24) {
+                VStack(spacing: 18) {
+                    MonsterMascot(mood: model.busy ? .scanning : .explorer, size: 132, active: model.busy)
+
+                    if model.busy {
+                        VStack(spacing: 8) {
+                            Text(L10n.tr("disk.scanning.title"))
+                                .font(.system(size: 22, weight: .bold, design: .rounded))
+                            HStack(spacing: 8) {
+                                ProgressView().controlSize(.small)
+                                Text("正在扫描 " + shortPath(model.livePath ?? root.path))
+                                    .lineLimit(1).truncationMode(.middle)
+                                Button {
+                                    model.cancel()
+                                } label: {
+                                    Image(systemName: "xmark.circle.fill")
+                                }
+                                .buttonStyle(.plain).accessibilityLabel("取消扫描")
+                            }
+                            .font(.callout).foregroundStyle(.secondary)
                         }
-                        .buttonStyle(.plain).accessibilityLabel("取消扫描")
-                    }.foregroundStyle(.secondary)
-                } else {
-                    if let error = model.error {
-                        Text(error).lineLimit(2).foregroundStyle(.secondary)
                     } else {
-                        Text("逐层查看磁盘空间的去向").font(.custom("Songti SC", size: 16))
-                            .tracking(1.2).foregroundStyle(.white.opacity(0.84))
-                    }
-                    Button(model.error == nil ? "查看空间去向" : "重新扫描") {
-                        if model.error != nil {
-                            model.go(root, force: true)
-                        } else {
-                            model.go(URL(fileURLWithPath: "/", isDirectory: true))
+                        VStack(spacing: 8) {
+                            Text(L10n.tr("disk.hero.title"))
+                                .font(.system(size: 24, weight: .bold, design: .rounded))
+                            if let error = model.error {
+                                Text(error).lineLimit(2).foregroundStyle(MonsterTheme.coral)
+                            } else {
+                                Text(L10n.tr("disk.hero.subtitle"))
+                                    .font(.callout).foregroundStyle(.secondary)
+                                    .multilineTextAlignment(.center)
+                                    .frame(maxWidth: 480)
+                            }
                         }
-                    }.buttonStyle(Primary())
+
+                        Button(model.error == nil ? L10n.tr("disk.action.scan_disk") : L10n.tr("disk.action.rescan")) {
+                            if model.error != nil {
+                                model.go(root, force: true)
+                            } else {
+                                model.go(URL(fileURLWithPath: "/", isDirectory: true))
+                            }
+                        }
+                        .buttonStyle(Primary(accent: MonsterTheme.sky))
                         .accessibilityAction(named: "分析个人文件夹") { model.go(home) }
                         .accessibilityAction(named: "选择磁盘") { choosingVolume = true }
+                    }
                 }
-            }.frame(maxWidth: 480).position(x: proxy.size.width / 2, y: h * 0.76)
-            if !model.busy {
-                Menu {
-                    Button("整个磁盘") { model.go(URL(fileURLWithPath: "/", isDirectory: true)) }
-                    Button("个人文件夹") { model.go(home) }
-                    Button("选择磁盘…") { choosingVolume = true }
-                    Button("选择文件夹…") { choose() }
-                } label: {
-                    Image(systemName: "folder").font(.system(size: 16)).padding(6)
+                .padding(.vertical, 34)
+                .padding(.horizontal, 28)
+                .frame(maxWidth: 680)
+                .background(MonsterTheme.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        .strokeBorder(MonsterTheme.border, lineWidth: 1)
+                )
+
+                if !model.busy {
+                    LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
+                        quickTargetCard(
+                            icon: "internaldrive.fill",
+                            color: MonsterTheme.sky,
+                            title: L10n.tr("disk.quick.startup"),
+                            subtitle: L10n.tr("disk.quick.startup.desc")
+                        ) { model.go(URL(fileURLWithPath: "/", isDirectory: true)) }
+
+                        quickTargetCard(
+                            icon: "house.fill",
+                            color: MonsterTheme.amber,
+                            title: L10n.tr("disk.quick.home"),
+                            subtitle: L10n.tr("disk.quick.home.desc")
+                        ) { model.go(home) }
+
+                        quickTargetCard(
+                            icon: "externaldrive.fill",
+                            color: MonsterTheme.mint,
+                            title: L10n.tr("disk.quick.volumes"),
+                            subtitle: L10n.tr("disk.quick.volumes.desc")
+                        ) { choosingVolume = true }
+
+                        quickTargetCard(
+                            icon: "folder.badge.plus",
+                            color: MonsterTheme.violet,
+                            title: L10n.tr("disk.quick.folder"),
+                            subtitle: L10n.tr("disk.quick.folder.desc")
+                        ) { choose() }
+                    }
+                    .frame(maxWidth: 680)
                 }
-                .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
-                .frame(maxWidth: .infinity, alignment: .trailing).padding(.trailing, 22)
-                .help("选择位置，或从访达拖入文件夹").accessibilityLabel("选择分析位置")
             }
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, 28)
+            .padding(.top, 52)
+            .padding(.bottom, 32)
         }
+    }
+
+    private func quickTargetCard(
+        icon: String, color: Color, title: String, subtitle: String, action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            HStack(spacing: 12) {
+                Image(systemName: icon)
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundStyle(color)
+                    .frame(width: 38, height: 38)
+                    .background(color.opacity(0.14), in: RoundedRectangle(cornerRadius: 10))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title).font(.subheadline.weight(.semibold))
+                    Text(subtitle).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                }
+                Spacer()
+                Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
+            }
+            .padding(14)
+            .background(MonsterTheme.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .strokeBorder(MonsterTheme.border, lineWidth: 1)
+            )
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
     func shortPath(_ path: String) -> String {
         path == "/" ? "整个磁盘" : path.split(separator: "/").suffix(2).joined(separator: "/")
@@ -634,7 +708,8 @@ struct DiskView: View {
             Button {
                 choosingVolume = true
             } label: {
-                Globe(.disk, size: 100)
+                let ratio = model.volume.total > 0 ? Double(model.volume.used) / Double(model.volume.total) : 0
+                DiskVolumeBadge(usedRatio: ratio, accent: MonsterTheme.sky, size: 88)
             }.buttonStyle(.plain).help("选择磁盘或文件夹").accessibilityLabel("选择磁盘或文件夹")
             Text(
                 "\(all.count) 项 · " + report.prefix

@@ -227,7 +227,7 @@ struct BarInstaller: View {
         } else {
             let height = min(776, max(280, (button.window?.screen?.visibleFrame.height ?? 800) - 32))
             let panel = MiniStatus(height: height, history: history, controller: self)
-                .environmentObject(monitor).environmentObject(state)
+                .environmentObject(monitor).environmentObject(state).environmentObject(LocalizationStore.shared)
                 .environment(\.colorScheme, .dark).foregroundStyle(Color.white.opacity(0.96))
             let host = NSHostingController(rootView: panel)
             host.sizingOptions = []

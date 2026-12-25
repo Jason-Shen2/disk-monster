@@ -122,17 +122,22 @@ extension DiskMonsterTests {
     private func cleanup() -> [Entry] {
         ScanKind.clean.run(ScanToken(), base: folder) { _ in }.0
     }
-    func testGuideLinksAreIndependentOfPolicies() throws {
-        XCTAssertEqual(AppGuide.all.count, 901)
+    func testAppRuleCatalogIntegrityAndLocalization() throws {
         XCTAssertEqual(AppRule.catalog.count, 22)
-        let ids = AppRule.catalog.flatMap(\.ids)
-        XCTAssertEqual(Set(ids).count, ids.count)
+        let ruleIDs = AppRule.catalog.map(\.id)
+        XCTAssertEqual(Set(ruleIDs).count, ruleIDs.count)
+        let bundleIDs = AppRule.catalog.flatMap(\.ids)
+        XCTAssertEqual(Set(bundleIDs).count, bundleIDs.count)
         for rule in AppRule.catalog {
-            let link = try XCTUnwrap(AppGuide.find(name: "renamed", bundleID: rule.ids[0]))
-            XCTAssertEqual(link.url.absoluteString, "https://mole.fit/zh/tested-apps/" + rule.slug)
+            XCTAssertFalse(rule.name.isEmpty)
+            XCTAssertFalse(rule.englishName.isEmpty)
+            XCTAssertFalse(rule.advice.isEmpty)
+            XCTAssertFalse(rule.englishAdvice.isEmpty)
+            XCTAssertEqual(AppRule.match(rule.ids[0])?.id, rule.id)
         }
-        XCTAssertEqual(AppGuide.find(name: "Chrome", bundleID: "org.example.unknown")?.id, "chrome")
         XCTAssertNil(AppRule.match("org.example.unknown"))
+        XCTAssertFalse(L10n.tr("app.name").isEmpty)
+        XCTAssertFalse(L10n.tr("nav.clean").isEmpty)
     }
 
     func testChromeProfilesAndSharedRoot() throws {
@@ -892,5 +897,20 @@ extension DiskMonsterTests {
             try TrashReceipt(original: file, moved: destination, identity: other).restore(protected: []))
         try receipt.restore(protected: [])
         XCTAssertEqual(Identity(file), entry.identity)
+    }
+
+    func testAppUpdaterParsesJSONAndSparkleXML() throws {
+        let json = Data(#"{"version":"2.3.0","url":"https://example.com/dl/2.3.0"}"#.utf8)
+        let parsedJSON = try XCTUnwrap(AppUpdater.parse(data: json))
+        XCTAssertEqual(parsedJSON.version, "2.3.0")
+        XCTAssertEqual(parsedJSON.downloadURL?.absoluteString, "https://example.com/dl/2.3.0")
+
+        let xml = Data(
+            #"<rss><channel><item><enclosure url="https://example.com/dl/2.4.1.dmg" sparkle:shortVersionString="2.4.1"/></item></channel></rss>"#
+                .utf8
+        )
+        let parsedXML = try XCTUnwrap(AppUpdater.parse(data: xml))
+        XCTAssertEqual(parsedXML.version, "2.4.1")
+        XCTAssertEqual(parsedXML.downloadURL?.absoluteString, "https://example.com/dl/2.4.1.dmg")
     }
 }

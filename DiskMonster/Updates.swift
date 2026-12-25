@@ -12,17 +12,22 @@ struct Updates: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack {
-                Text("软件更新").font(.headline)
+                Text(L10n.bi("软件更新", "Software Updates")).font(.headline)
                 Spacer()
-                Button("App Store 更新…") { NSWorkspace.shared.open(URL(string: "macappstore://showUpdatesPage")!) }
-                Button("检查 Homebrew") {
+                Button(L10n.bi("App Store 更新…", "App Store Updates…")) {
+                    NSWorkspace.shared.open(URL(string: "macappstore://showUpdatesPage")!)
+                }
+                Button(L10n.bi("检查 Homebrew", "Check Homebrew")) {
                     guard let brew else { return }
                     checking = true
                     Task {
                         let result = await execute(brew, ["outdated", "--cask", "--verbose"])
                         report =
                             result.output.isEmpty
-                            ? (result.code == 0 ? "未发现过期的 Homebrew 应用" : "检查失败") : result.output
+                            ? (result.code == 0
+                                ? L10n.bi("未发现过期的 Homebrew 应用", "All Homebrew casks are up to date")
+                                : L10n.bi("检查失败", "Check failed"))
+                            : result.output
                         checking = false
                     }
                 }.disabled(checking || brew == nil)
@@ -32,7 +37,12 @@ struct Updates: View {
                 ScrollView { Text(report).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading) }
                     .frame(maxHeight: 100)
             }
-            Text("Sparkle  ·  点击检查时才会连接对应软件的更新源。版本信息仅供参考，请在原应用内完成更新。").font(.callout).foregroundStyle(.secondary)
+            Text(
+                L10n.bi(
+                    "Sparkle  ·  点击检查时才会连接对应软件的更新源。版本信息仅供参考，请在原应用内完成更新。",
+                    "Sparkle  ·  Update feeds are only contacted when you click Check. Version info is for reference; install updates inside the original app."
+                )
+            ).font(.callout).foregroundStyle(.secondary)
             ScrollView {
                 LazyVStack {
                     ForEach(apps) { entry in
@@ -43,12 +53,12 @@ struct Updates: View {
                                 Text(app.version).foregroundStyle(.secondary)
                                 Spacer()
                                 Text(versions[entry.id] ?? "").foregroundStyle(Page.apps.tint)
-                                Button("检查") {
-                                    versions[entry.id] = "检查中…"
+                                Button(L10n.bi("检查", "Check")) {
+                                    versions[entry.id] = L10n.bi("检查中…", "Checking…")
                                     Task { versions[entry.id] = await lookup(url, current: app.version) }
-                                }.disabled(versions[entry.id] == "检查中…")
-                                Button("打开") { NSWorkspace.shared.open(entry.url) }
-                            }.padding(10).background(.white.opacity(0.05), in: RoundedRectangle(cornerRadius: 10))
+                                }.disabled(versions[entry.id] == L10n.bi("检查中…", "Checking…"))
+                                Button(L10n.bi("打开", "Open")) { NSWorkspace.shared.open(entry.url) }
+                            }.padding(10).background(MonsterTheme.card, in: RoundedRectangle(cornerRadius: 10))
                         }
                     }
                 }

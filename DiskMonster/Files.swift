@@ -130,7 +130,7 @@ enum ScanKind {
             for rule in AppRule.catalog where !rule.vendor {
                 if token.cancelled { return ([], nil) }
                 let policy = FilePolicy(kind: .cache, bundleIDs: rule.ids, applicationPath: nil)
-                let title = AppGuide.all.first { $0.id == rule.slug }?.title ?? rule.slug
+                let title = rule.displayName
                 let byID = rule.ids.flatMap { ["Caches/" + $0, "Caches/" + $0 + ".ShipIt"] }
                 for path in rule.cachePaths(base: base) + byID {
                     let url = base.appendingPathComponent("Library/" + path)

@@ -557,87 +557,158 @@ struct OptimizeView: View {
             if model.details {
                 MaintenanceReport(model: model)
             } else {
-                GeometryReader { proxy in
-                    let height = proxy.size.height
-                    let center = proxy.size.width / 2
-                    Globe(.optimize, size: min(285, height * 0.36), spinning: model.busy)
-                        .position(x: center, y: height * 0.365)
-                    VStack(spacing: 15) {
-                        if let active = model.active {
-                            Text(
-                                model.cancelling
-                                    ? "正在停止"
-                                    : (model.inspectOnly || model.isPreview)
-                                        ? "正在检查系统"
-                                        : active.repair ? "正在检查常见问题" : "正在维护系统"
-                            )
-                            .font(.title2.weight(.semibold))
-                            HStack {
-                                ProgressView(value: Double(model.results.count), total: Double(model.totalJobs))
-                                    .frame(width: 105).tint(Page.optimize.tint)
-                                Text(active.rawValue)
-                                Text("\(model.results.count + 1) / \(model.totalJobs)").monospacedDigit()
-                            }.font(.callout).foregroundStyle(.secondary)
-                            HStack(spacing: 22) {
-                                Button("查看进度") { showingPlan = true }
-                                Button("停止") { model.cancelling = true }.disabled(model.cancelling)
-                            }.buttonStyle(.plain)
-                        } else if model.finished {
-                            Text(
-                                model.stopped
-                                    ? "已停止" : model.isPreview ? "预览完成" : model.inspectOnly ? "检查完成" : "维护完成"
-                            )
-                            .font(.system(size: 25, weight: .semibold))
-                            Button {
-                                model.details = true
-                            } label: {
-                                HStack(spacing: 8) {
-                                    Text(model.summary).monospacedDigit()
-                                    Image(systemName: "chevron.right").font(.caption)
-                                }.padding(.horizontal, 10).padding(.vertical, 6)
-                            }.buttonStyle(PanelButton()).help("查看优化详情").accessibilityLabel("查看优化详情")
-                                .accessibilityValue(model.summary)
-                            if model.isPreview && !model.previewActions.isEmpty {
-                                Button("查看预览并继续") { model.details = true }.buttonStyle(Primary())
-                                Button("返回") { model.reset() }.buttonStyle(.plain).foregroundStyle(.secondary)
-                            } else {
-                                Button("完成") { model.reset() }.buttonStyle(Primary())
+                ScrollView {
+                    VStack(spacing: 24) {
+                        HStack {
+                            Spacer()
+                            if !model.busy {
+                                Menu {
+                                    if model.lastRun != nil {
+                                        Button(L10n.tr("optimize.action.last")) { model.openLastReport() }
+                                    }
+                                    Button(L10n.tr("optimize.action.inspect")) { model.start(inspect: true) }
+                                        .disabled(model.diagnostics.isEmpty)
+                                    Button(L10n.tr("optimize.action.plan")) { showingPlan = true }
+                                    Button(L10n.tr("optimize.action.pick")) {
+                                        model.selection = Set(model.defaultJobs)
+                                        picking = true
+                                    }
+                                    Divider()
+                                    Section("单项修复") {
+                                        ForEach(MaintenanceJob.allCases.filter(\.repair)) { job in
+                                            Button(job.rawValue) { repair(job) }
+                                        }
+                                    }
+                                    Button(L10n.tr("optimize.action.advanced")) { advanced = true }
+                                } label: {
+                                    Label("更多操作", systemImage: "ellipsis.circle")
+                                        .font(.system(size: 12, weight: .medium))
+                                        .foregroundStyle(.secondary)
+                                }
+                                .menuStyle(.borderlessButton).fixedSize()
+                                .help("优化选项").accessibilityLabel("优化选项")
                             }
-                        } else {
-                            Text("检查常见问题，维护系统服务").font(.custom("Songti SC", size: 16))
-                                .tracking(1.2).foregroundStyle(.white.opacity(0.84))
-                            Button("优化 Mac") { model.start() }.buttonStyle(Primary())
-                                .help("检查常见问题并执行到期的维护任务")
-                                .accessibilityAction(named: "仅检查") { model.start(inspect: true) }
-                                .accessibilityAction(named: "查看计划") { showingPlan = true }
-                            Button("预览维护") { model.preview() }
-                                .buttonStyle(.plain).foregroundStyle(.white.opacity(0.82))
-                                .help("只检查系统并列出到期任务，查看后可以选择执行")
                         }
-                    }.position(x: center, y: height * 0.76)
-                    if !model.busy {
-                        Menu {
-                            if model.lastRun != nil { Button("查看上次优化详情") { model.openLastReport() } }
-                            Button("仅检查") { model.start(inspect: true) }.disabled(model.diagnostics.isEmpty)
-                            Button("默认维护计划") { showingPlan = true }
-                            Button("选择维护项目…") {
-                                model.selection = Set(model.defaultJobs)
-                                picking = true
-                            }
-                            Divider()
-                            Section("单项修复") {
-                                ForEach(MaintenanceJob.allCases.filter(\.repair)) { job in
-                                    Button(job.rawValue) { repair(job) }
+                        .frame(maxWidth: 680)
+
+                        VStack(spacing: 20) {
+                            MonsterMascot(
+                                mood: model.busy ? .scanning : .tuning,
+                                size: 132,
+                                active: model.busy
+                            )
+
+                            VStack(spacing: 10) {
+                                if let active = model.active {
+                                    Text(
+                                        model.cancelling
+                                            ? "正在停止"
+                                            : (model.inspectOnly || model.isPreview)
+                                                ? "正在检查系统"
+                                                : active.repair ? "正在检查常见问题" : "正在维护系统"
+                                    )
+                                    .font(.system(size: 22, weight: .bold, design: .rounded))
+                                    HStack(spacing: 10) {
+                                        ProgressView(value: Double(model.results.count), total: Double(model.totalJobs))
+                                            .frame(width: 130).tint(MonsterTheme.mint)
+                                        Text(active.rawValue)
+                                        Text("\(model.results.count + 1) / \(model.totalJobs)").monospacedDigit()
+                                    }
+                                    .font(.callout).foregroundStyle(.secondary)
+                                    HStack(spacing: 12) {
+                                        Button("查看进度") { showingPlan = true }
+                                            .buttonStyle(SecondaryActionStyle())
+                                        Button("停止") { model.cancelling = true }
+                                            .buttonStyle(SecondaryActionStyle())
+                                            .disabled(model.cancelling)
+                                    }
+                                    .padding(.top, 4)
+                                } else if model.finished {
+                                    Text(
+                                        model.stopped
+                                            ? "已停止" : model.isPreview ? "预览完成" : model.inspectOnly ? "检查完成" : "维护完成"
+                                    )
+                                    .font(.system(size: 24, weight: .bold, design: .rounded))
+                                    Button {
+                                        model.details = true
+                                    } label: {
+                                        HStack(spacing: 8) {
+                                            Text(model.summary).monospacedDigit()
+                                            Image(systemName: "chevron.right").font(.caption)
+                                        }
+                                        .padding(.horizontal, 12).padding(.vertical, 7)
+                                    }
+                                    .buttonStyle(PanelButton())
+                                    .help("查看优化详情").accessibilityLabel("查看优化详情")
+                                    .accessibilityValue(model.summary)
+
+                                    HStack(spacing: 12) {
+                                        if model.isPreview && !model.previewActions.isEmpty {
+                                            Button("查看预览并继续") { model.details = true }
+                                                .buttonStyle(Primary(accent: MonsterTheme.mint))
+                                            Button("返回") { model.reset() }
+                                                .buttonStyle(SecondaryActionStyle())
+                                        } else {
+                                            Button("完成") { model.reset() }
+                                                .buttonStyle(Primary(accent: MonsterTheme.mint))
+                                        }
+                                    }
+                                    .padding(.top, 4)
+                                } else {
+                                    Text(L10n.tr("optimize.hero.title"))
+                                        .font(.system(size: 24, weight: .bold, design: .rounded))
+                                    Text(L10n.tr("optimize.hero.subtitle"))
+                                        .font(.callout).foregroundStyle(.secondary)
+                                        .multilineTextAlignment(.center)
+                                        .frame(maxWidth: 480)
+                                    HStack(spacing: 12) {
+                                        Button(L10n.tr("optimize.action.start")) { model.start() }
+                                            .buttonStyle(Primary(accent: MonsterTheme.mint))
+                                            .help("检查常见问题并执行到期的维护任务")
+                                            .accessibilityAction(named: "仅检查") { model.start(inspect: true) }
+                                            .accessibilityAction(named: "查看计划") { showingPlan = true }
+                                        Button(L10n.tr("optimize.action.preview")) { model.preview() }
+                                            .buttonStyle(SecondaryActionStyle())
+                                            .help("只检查系统并列出到期任务，查看后可以选择执行")
+                                    }
+                                    .padding(.top, 6)
                                 }
                             }
-                            Button("高级维护…") { advanced = true }
-                        } label: {
-                            Image(systemName: "ellipsis.circle").font(.system(size: 16)).padding(6)
                         }
-                        .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
-                        .help("优化选项").accessibilityLabel("优化选项")
-                        .frame(maxWidth: .infinity, alignment: .trailing).padding(.trailing, 22)
+                        .padding(.vertical, 34)
+                        .padding(.horizontal, 28)
+                        .frame(maxWidth: 680)
+                        .background(MonsterTheme.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                                .strokeBorder(MonsterTheme.border, lineWidth: 1)
+                        )
+
+                        if !model.busy {
+                            LazyVGrid(
+                                columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)],
+                                spacing: 12
+                            ) {
+                                optimizeChip(icon: "eye.fill", color: MonsterTheme.mint, title: L10n.tr("optimize.chip.quicklook")) {
+                                    showingPlan = true
+                                }
+                                optimizeChip(icon: "stethoscope", color: MonsterTheme.sky, title: L10n.tr("optimize.chip.services")) {
+                                    model.start(inspect: true)
+                                }
+                                optimizeChip(icon: "cylinder.split.1x2.fill", color: MonsterTheme.amber, title: L10n.tr("optimize.chip.sqlite")) {
+                                    showingPlan = true
+                                }
+                                optimizeChip(icon: "clock.arrow.trianglehead.counterclockwise.rotate.90", color: MonsterTheme.violet, title: L10n.tr("optimize.chip.snapshots")) {
+                                    advanced = true
+                                }
+                            }
+                            .frame(maxWidth: 680)
+                        }
                     }
+                    .frame(maxWidth: .infinity)
+                    .padding(.horizontal, 28)
+                    .padding(.top, 26)
+                    .padding(.bottom, 32)
                 }
             }
         }
@@ -679,6 +750,29 @@ struct OptimizeView: View {
             model.selection = [job]
             picking = true
         }
+    }
+
+    private func optimizeChip(icon: String, color: Color, title: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 11) {
+                Image(systemName: icon)
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(color)
+                    .frame(width: 34, height: 34)
+                    .background(color.opacity(0.14), in: RoundedRectangle(cornerRadius: 9))
+                Text(title).font(.subheadline.weight(.medium))
+                Spacer()
+                Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
+            }
+            .padding(12)
+            .background(MonsterTheme.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .strokeBorder(MonsterTheme.border, lineWidth: 1)
+            )
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 
     @State private var common = false

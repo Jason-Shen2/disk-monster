@@ -1,0 +1,158 @@
+/* Disk Monster - Simplified Chinese Localization */
+
+"app.name" = "Disk Monster";
+"app.subtitle" = "磁盘小怪兽";
+"app.tagline" = "原生 macOS 磁盘清理、空间分析与系统监控工作台";
+
+/* Languages */
+"lang.section" = "语言与外观";
+"lang.picker" = "界面语言";
+"lang.system" = "跟随系统";
+
+/* Sidebar & Navigation */
+"sidebar.group.storage" = "空间与清理";
+"sidebar.group.system" = "应用与系统";
+"sidebar.storage.title" = "本机磁盘";
+"sidebar.storage.available" = "可用 %@ / %@";
+"sidebar.quick_actions" = "快捷工具";
+"sidebar.settings" = "偏好设置";
+"sidebar.about" = "关于";
+
+"nav.clean" = "智能清理";
+"nav.clean.hint" = "扫描缓存、日志、开发构建与安装包";
+"nav.disk" = "空间分析";
+"nav.disk.hint" = "可视化追踪大文件与目录空间去向";
+"nav.ai" = "AI 工作区";
+"nav.ai.hint" = "管理 AI 工具缓存、模型占用与历史会话";
+"nav.apps" = "软件管理";
+"nav.apps.hint" = "深度卸载残留、检查更新与管理启动项";
+"nav.optimize" = "系统维护";
+"nav.optimize.hint" = "巡检常见故障、维护系统服务与数据库";
+"nav.status" = "实时监控";
+"nav.status.hint" = "查看硬件指标、网络流量、散热与进程";
+
+/* Clean Landing */
+"clean.hero.title" = "喂饱磁盘小怪兽，释放宝贵空间";
+"clean.hero.subtitle" = "所有操作仅移入系统废纸篓，并在执行前二次核对路径与保护清单。";
+"clean.action.scan" = "开始智能扫描";
+"clean.action.cancel" = "取消扫描";
+"clean.action.review" = "查看扫描结果";
+"clean.action.rescan" = "重新扫描";
+"clean.summary.found" = "共发现 %@";
+"clean.summary.meta" = "%d 个项目 · %d 个分类";
+"clean.chip.caches" = "应用与系统缓存";
+"clean.chip.dev" = "Xcode 与开发构建";
+"clean.chip.logs" = "诊断日志";
+"clean.chip.installers" = "下载的安装包";
+"clean.chip.rules" = "%d 款专项保护规则";
+
+/* Clean Results */
+"results.ai.title" = "AI 工作区清理";
+"results.clean.title" = "智能清理结果";
+"results.subtitle" = "%d 项 · 共 %@ · 仅统计当前有权限读取的内容";
+"results.search" = "搜索名称或路径";
+"results.empty.title" = "没有匹配的项目";
+"results.cancelled.title" = "扫描已取消";
+"results.empty.desc" = "可以更改筛选条件或重新扫描。";
+"results.selected" = "已选 %d 项";
+"results.clear_selection" = "取消选择";
+"results.clean_button" = "移入废纸篓 · %@";
+"results.snapshots" = "本地快照…";
+"results.protection" = "保护清单";
+
+/* Disk Analysis Landing */
+"disk.hero.title" = "看清每一 GB 的去向";
+"disk.hero.subtitle" = "基于原生 C 引擎极速遍历，精确处理 APFS 克隆与硬链接，支持从访达直接拖入文件夹。";
+"disk.action.scan_disk" = "扫描启动磁盘";
+"disk.action.rescan" = "重新扫描";
+"disk.quick.startup" = "整个启动盘";
+"disk.quick.startup.desc" = "全局排查大体积目录";
+"disk.quick.home" = "个人主目录";
+"disk.quick.home.desc" = "快速检查 ~/Library 与文档";
+"disk.quick.volumes" = "选择宗卷…";
+"disk.quick.volumes.desc" = "查看外接磁盘与挂载点";
+"disk.quick.folder" = "指定文件夹…";
+"disk.quick.folder.desc" = "或直接拖入任意文件夹";
+"disk.scanning.title" = "正在绘制空间地图";
+
+/* Optimize Landing */
+"optimize.hero.title" = "保持 Mac 轻快稳定";
+"optimize.hero.subtitle" = "按需执行系统服务维护、数据库整理与异常配置巡检，高风险操作均需单独确认。";
+"optimize.action.start" = "开始系统维护";
+"optimize.action.preview" = "仅预览计划";
+"optimize.action.inspect" = "仅执行检查";
+"optimize.action.last" = "查看上次报告";
+"optimize.action.plan" = "默认维护计划";
+"optimize.action.pick" = "自定义项目…";
+"optimize.action.advanced" = "高级维护…";
+"optimize.chip.quicklook" = "快速查看与缩略图";
+"optimize.chip.services" = "系统服务巡检";
+"optimize.chip.sqlite" = "邮件/信息数据库整理";
+"optimize.chip.snapshots" = "Time Machine 快照";
+
+/* Apps */
+"apps.tab.uninstall" = "应用卸载";
+"apps.tab.updates" = "更新检查";
+"apps.tab.startup" = "启动项";
+"apps.rules.button" = "内置规则库";
+"apps.rules.title" = "内置应用保护与清理规则";
+"apps.rules.subtitle" = "Disk Monster 内置 %d 款常见软件的本地专项策略，离线运行，精准分离可重建缓存与重要用户数据。";
+"apps.rules.search" = "搜索应用名称或 Bundle ID";
+"apps.rules.vendor" = "建议使用自带卸载器";
+"apps.rules.cache" = "可清理缓存";
+"apps.rules.preserve" = "受保护数据";
+
+/* Status */
+"status.health.title" = "系统健康度";
+"status.health.good" = "状态良好";
+"status.health.watch" = "留意资源占用";
+"status.health.high" = "负载偏高";
+
+/* About */
+"about.menu" = "关于 Disk Monster";
+"about.goto" = "前往";
+"about.built_with" = "采用 SwiftUI、AppKit 与 C 原生构建";
+"about.safety_note" = "所有清理操作均默认移入系统废纸篓，不静默永久删除用户数据。";
+
+/* Monster Moods */
+"monster.mood.ready" = "小怪兽已就位，随时可以开工";
+"monster.mood.scanning" = "正在嗅探磁盘里的冗余文件…";
+"monster.mood.hungry" = "发现可清理空间，随时可以吃掉！";
+"monster.mood.explorer" = "准备绘制你的磁盘空间地图";
+"monster.mood.tuning" = "随时为你巡检系统服务状态";
+"monster.mood.ai" = "专注整理 AI 开发工具缓存与历史会话";
+"monster.mood.healthy" = "系统运行轻快";
+"monster.mood.busy" = "系统负载偏高，建议留意进程占用";
+
+/* Preferences & Safety */
+"prefs.tab.general" = "通用";
+"prefs.tab.protection" = "保护清单";
+"prefs.tab.legal" = "协议与隐私";
+"prefs.display.section" = "显示与菜单栏";
+"prefs.display.menubar" = "在菜单栏显示实时状态";
+"prefs.protection.empty" = "受保护的文件及其上级文件夹无法通过本应用移除。";
+"prefs.protection.remove" = "解除保护";
+"prefs.protection.add" = "添加文件或文件夹…";
+
+/* Confirm Trash */
+"trash.confirm.title" = "确认移入废纸篓";
+"trash.confirm.subtitle" = "请核对以下路径。文件会移入废纸篓，不会永久删除。";
+"trash.confirm.summary" = "共 %d 项 · %@";
+"trash.confirm.cancel" = "取消";
+"trash.confirm.action" = "移入废纸篓";
+
+/* App Updater */
+"updater.button" = "检查应用更新…";
+"updater.checking" = "正在检查 Disk Monster 更新…";
+"updater.up_to_date" = "当前已是最新版本（v%@）";
+"updater.available" = "发现新版本 v%@";
+"updater.unconfigured" = "此构建尚未配置更新源。";
+"updater.failed" = "检查更新失败：%@";
+"updater.download" = "前往下载 ↗";
+
+/* Legal */
+"legal.tab.privacy" = "隐私政策";
+
+"about.source" = "在 GitHub 查看源码";
+"legal.tab.opensource" = "开源许可";
+"legal.opensource.summary" = "Disk Monster 是参考 Mole 独立实现的免费、非商业学习项目。项目源码采用 GNU GPL v3.0 许可。";

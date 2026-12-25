@@ -44,7 +44,14 @@ struct AppsView: View {
     @State private var details = [String: AppInfo]()
     @State private var loading = Set<String>()
     @State private var searching = false
-    let headings = ["名称", "App 大小", "最近使用", "安装日期"]
+    var headings: [String] {
+        [
+            L10n.bi("名称", "Name"),
+            L10n.bi("App 大小", "Size"),
+            L10n.bi("最近使用", "Last Used"),
+            L10n.bi("安装日期", "Installed"),
+        ]
+    }
     var visible: [Entry] {
         let filtered = scan.entries.filter { query.isEmpty || $0.name.localizedCaseInsensitiveContains(query) }
         let items = filtered.sorted { a, b in
@@ -84,12 +91,12 @@ struct AppsView: View {
         VStack(spacing: 0) {
             HStack(spacing: 16) {
                 Picker("", selection: $state.appsTab) {
-                    Text("卸载").tag(0)
-                    Text("更新").tag(1)
-                    Text("启动项").tag(2)
+                    Text(L10n.tr("apps.tab.uninstall")).tag(0)
+                    Text(L10n.tr("apps.tab.updates")).tag(1)
+                    Text(L10n.tr("apps.tab.startup")).tag(2)
                 }.labelsHidden().pickerStyle(.segmented).fixedSize()
                 if state.appsTab == 0 {
-                    GuideButton()
+                    RuleCatalogButton()
                     Button {
                         refresh()
                     } label: {
@@ -114,7 +121,7 @@ struct AppsView: View {
                 } else {
                     Spacer()
                 }
-            }.font(.system(size: 11)).buttonStyle(.plain).padding(.horizontal, 20).padding(.bottom, 12)
+            }.font(.system(size: 11)).buttonStyle(.plain).padding(.horizontal, 22).padding(.top, 22).padding(.bottom, 12)
             if state.appsTab == 2 {
                 Startup()
             } else if scan.busy {
@@ -124,7 +131,12 @@ struct AppsView: View {
             } else {
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 3) {
-                        Text("已安装 App   \(scan.entries.count) 个   ·   \(bytes(scan.total))").font(.caption)
+                        Text(
+                            L10n.bi(
+                                "已安装 App   \(scan.entries.count) 个   ·   \(bytes(scan.total))",
+                                "Installed Apps   \(scan.entries.count)   ·   \(bytes(scan.total))"
+                            )
+                        ).font(.caption)
                             .foregroundStyle(.secondary).padding(.leading, 14)
                         ForEach(visible) { item in
                             if let info = details[item.id] { row(item, info) }
@@ -133,15 +145,20 @@ struct AppsView: View {
                 }
                 HStack {
                     ForEach(selected.filter(\.app).prefix(5)) { item in AppIcon(url: item.url, size: 21) }
-                    Text("\(selected.count) 项 · \(bytes(selected.reduce(0){$0+$1.size}))")
+                    Text(
+                        L10n.bi(
+                            "\(selected.count) 项 · \(bytes(selected.reduce(0){$0+$1.size}))",
+                            "\(selected.count) selected · \(bytes(selected.reduce(0){$0+$1.size}))"
+                        )
+                    )
                     if !selected.isEmpty {
-                        Button("取消选择") { state.appSelection = [] }.buttonStyle(.plain).foregroundStyle(
-                            Page.apps.tint)
+                        Button(L10n.tr("results.clear_selection")) { state.appSelection = [] }.buttonStyle(.plain)
+                            .foregroundStyle(Page.apps.tint)
                     }
                     Spacer()
-                    Button("移除 \(selected.count) 项") { state.pending = selected }.buttonStyle(Primary()).disabled(
-                        selected.isEmpty
-                    ).opacity(selected.isEmpty ? 0.45 : 1)
+                    Button(L10n.bi("移除 \(selected.count) 项", "Remove \(selected.count)")) { state.pending = selected }
+                        .buttonStyle(Primary(accent: MonsterTheme.coral)).disabled(selected.isEmpty)
+                        .opacity(selected.isEmpty ? 0.45 : 1)
                 }.padding(.horizontal, 20).frame(height: 68)
             }
         }.onAppear { if !scan.finished && !scan.busy { refresh() } }
@@ -211,9 +228,6 @@ struct AppsView: View {
                     if item.policy?.kind == .vendor {
                         Button("打开应用") { NSWorkspace.shared.open(item.url) }
                     }
-                    if let guide = AppGuide.find(name: info.name, bundleID: info.bundleID) {
-                        Link("查看卸载指南 ↗", destination: guide.url)
-                    }
                 }.padding(.horizontal, 18).padding(.bottom, 8)
                 EntryLine(entry: item, selection: $state.appSelection)
                 if loading.contains(item.id) { ProgressView().controlSize(.small).padding(6) }
@@ -274,7 +288,8 @@ struct Startup: View {
     var body: some View {
         VStack(alignment: .leading) {
             HStack {
-                TextField("搜索启动项", text: $query).textFieldStyle(.roundedBorder).frame(width: 210)
+                TextField(L10n.bi("搜索启动项", "Filter login items"), text: $query).textFieldStyle(.roundedBorder)
+                    .frame(width: 210)
                 Spacer()
                 if loading { ProgressView().controlSize(.small) }
                 Button {
@@ -282,8 +297,10 @@ struct Startup: View {
                 } label: {
                     Image(systemName: "arrow.clockwise")
                 }
-                .help("刷新状态").disabled(loading)
-                Button("管理登录项与扩展…") { SMAppService.openSystemSettingsLoginItems() }
+                .help(L10n.bi("刷新状态", "Refresh")).disabled(loading)
+                Button(L10n.bi("管理登录项与扩展…", "Open System Login Items…")) {
+                    SMAppService.openSystemSettingsLoginItems()
+                }
             }
             ScrollView {
                 LazyVStack(alignment: .leading) {
